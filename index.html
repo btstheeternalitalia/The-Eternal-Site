@@ -74,8 +74,8 @@ function show(){
  else if(name) out=(h in Object.fromEntries(Object.values(BTS).map(v=>[v,1]))?back("bts","contenuti BTS"):back("kpop","contenuti K-pop"))+`<h1>${name}</h1>`+(VIDEO[h]?grid(VIDEO[h].map(([t,u])=>link(t,u))):"<p>I contenuti di questa cartella arriveranno presto.</p>");
  else out=`<nav><a href="#chi-siamo">Chi siamo</a>`+[["TikTok",SOCIAL.TikTok],["Instagram",SOCIAL.Instagram]].map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")+`<a href="#telegram">Telegram</a></nav>`
   +`<h1 class="titolo" aria-label="BTS The Eternal Italia">⟭⟬ 𝐁𝐓𝐒 𝓣𝓱𝓮 𝓔𝓽𝓮𝓻𝓷𝓪𝓵 ɪᴛᴀʟɪᴀ ⟬⟭</h1>`
-  +"<h2>Esplora</h2>"+grid([folder("Contenuti BTS","#bts"),folder("Contenuti artisti K-pop","#kpop"),link("Magazine",MAGAZINE)])
-  +`<p class="nota">BTS The Eternal Italia è un progetto fanmade, non ufficiale e senza scopo di lucro.</p>`;
+  +"<h2></h2>"+grid([folder("Contenuti BTS","#bts"),folder("Contenuti artisti K-pop","#kpop"),link("Magazine",MAGAZINE)])
+  +`<p class="nota">BTS The Eternal Italia è un fansub creato esclusivamente per la fruizione di contenuti dei nostri artisti k-pop preferiti.<br> Il progetto è totalmente senza scopo di lucro e tutti i diritti sono riservati ai possessori ufficiali.</p>`;
  document.getElementById("app").innerHTML=out;
  scrollTo(0,0);
 }
