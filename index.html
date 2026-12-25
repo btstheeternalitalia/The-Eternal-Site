@@ -11,23 +11,56 @@
      PARTE 1: LA GRAFICA (colori, grandezze, spazi)
      ============================================================ -->
 .candidatura {
-  margin-top: 40px;
+  max-width: 680px;
+  margin: 48px auto 0;
+  padding: 28px 20px 32px;
+  border: 1px solid rgba(183,156,255,.3);
+  border-radius: 20px;
+  background: rgba(139,111,209,.1);
 }
 
 .pulsante {
+  position: relative;
+  overflow: hidden;
   display: inline-block;
-  padding: 12px 36px;
-  border-radius: 30px;
-  background: #8b6fd1;
+  margin-top: 8px;
+  padding: 15px 46px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #5b2bb5, #9d6ff0, #c9a9ff);
   color: #fff;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
   text-decoration: none;
+  text-shadow: 0 1px 6px rgba(40,10,90,.6);
+  box-shadow: 0 0 24px rgba(183,156,255,.55);
+  transition: transform .25s, box-shadow .25s;
 }
+
+.pulsante::before { content: "✦  "; }
+.pulsante::after  { content: "  ✦"; }
 
 .pulsante:hover,
 .pulsante:focus-visible {
-  background: #b79cff;
-  color: #0b0a14;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 44px rgba(201,169,255,.9);
+}
+
+/* riflesso di luce */
+.pulsante {
+  background-size: 200% 100%;
+}
+
+.pulsante:hover {
+  animation: riflesso 1.2s ease;
+}
+
+@keyframes riflesso {
+  0%   { background-position: 0% 0; }
+  50%  { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
 }
     
 <style>
