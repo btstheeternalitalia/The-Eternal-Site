@@ -10,70 +10,8 @@
 <!-- ============================================================
      PARTE 1: LA GRAFICA (colori, grandezze, spazi)
      ============================================================ -->
-
-    
 <style>
 
-.candidatura {
-  max-width: 680px;
-  margin: 48px auto 0;
-  padding: 28px 20px 32px;
-  border: 1px solid rgba(183,156,255,.3);
-  border-radius: 20px;
-  background: rgba(139,111,209,.1);
-}
-
-.pulsante {
-  position: relative;
-  overflow: hidden;
-  display: inline-block;
-  margin-top: 8px;
-  padding: 15px 46px;
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: 50px;
-  background: linear-gradient(135deg, #5b2bb5, #9d6ff0, #c9a9ff);
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-shadow: 0 1px 6px rgba(40,10,90,.6);
-  box-shadow: 0 0 24px rgba(183,156,255,.55);
-  transition: transform .25s, box-shadow .25s;
-}
-
-.pulsante::before { content: "✦  "; }
-.pulsante::after  { content: "  ✦"; }
-
-.pulsante:hover,
-.pulsante:focus-visible {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 0 44px rgba(201,169,255,.9);
-}
-
-/* riflesso di luce */
-.pulsante {
-  background-size: 200% 100%;
-}
-
-.pulsante:hover {
-  animation: riflesso 1.2s ease;
-}
-
-@keyframes riflesso {
-  0%   { background-position: 0% 0; }
-  50%  { background-position: 100% 0; }
-  100% { background-position: 0% 0; }
-}
-     
-.testo {
-  max-width: 680px;
-  margin: 0 auto;
-  text-align: justify;
-  hyphens: auto;
-}
-     
   /* ---------- Base della pagina ---------- */
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -89,8 +27,7 @@
     text-align: center;
   }
 
-/* la colonna centrale */
-  .w {                         
+  .w {                        /* la colonna centrale */
     position: relative;
     max-width: 1000px;
     margin: auto;
@@ -101,27 +38,27 @@
 
 
   /* ---------- Stelline e costellazione ---------- */
-  .stars{
-    position:fixed; inset:0; z-index:0; pointer-events:none;
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
     background-image:
-      radial-gradient(2px 2px at 8% 12%, rgba(255,255,255,0.9), transparent),
-      radial-gradient(1.5px 1.5px at 22% 28%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(2.2px 2.2px at 38% 8%, rgba(255,255,255,0.85), transparent),
-      radial-gradient(1.5px 1.5px at 50% 35%, rgba(255,255,255,0.65), transparent),
-      radial-gradient(2px 2px at 65% 18%, rgba(255,255,255,0.8), transparent),
-      radial-gradient(1.5px 1.5px at 78% 42%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(2.4px 2.4px at 90% 10%, rgba(255,255,255,0.9), transparent),
-      radial-gradient(1.5px 1.5px at 5% 55%, rgba(255,255,255,0.65), transparent),
-      radial-gradient(2px 2px at 30% 65%, rgba(255,255,255,0.8), transparent),
-      radial-gradient(1.6px 1.6px at 60% 72%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(2.3px 2.3px at 85% 60%, rgba(255,255,255,0.85), transparent),
-      radial-gradient(1.5px 1.5px at 15% 85%, rgba(255,255,255,0.6), transparent),
-      radial-gradient(2px 2px at 45% 90%, rgba(255,255,255,0.75), transparent),
-      radial-gradient(1.8px 1.8px at 72% 92%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(2.5px 2.5px at 95% 80%, rgba(255,255,255,0.9), transparent);
+      radial-gradient(2px 2px at 8% 12%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1.5px 1.5px at 22% 28%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2.2px 2.2px at 38% 8%, rgba(255,255,255,.85), transparent),
+      radial-gradient(1.5px 1.5px at 50% 35%, rgba(255,255,255,.65), transparent),
+      radial-gradient(2px 2px at 65% 18%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1.5px 1.5px at 78% 42%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2.4px 2.4px at 90% 10%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1.5px 1.5px at 5% 55%, rgba(255,255,255,.65), transparent),
+      radial-gradient(2px 2px at 30% 65%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1.6px 1.6px at 60% 72%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2.3px 2.3px at 85% 60%, rgba(255,255,255,.85), transparent),
+      radial-gradient(1.5px 1.5px at 15% 85%, rgba(255,255,255,.6), transparent),
+      radial-gradient(2px 2px at 45% 90%, rgba(255,255,255,.75), transparent),
+      radial-gradient(1.8px 1.8px at 72% 92%, rgba(255,255,255,.7), transparent),
+      radial-gradient(2.5px 2.5px at 95% 80%, rgba(255,255,255,.9), transparent);
     background-size: 380px 420px;
-    background-repeat: repeat;
-    opacity:0.95;
   }
 
   .sky {
@@ -226,6 +163,82 @@
     * { transition: none !important; }
   }
 
+  /* ---------- Chi siamo ---------- */
+  .testo {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .candidatura {
+    max-width: 680px;
+    margin: 48px auto 0;
+    padding: 28px 20px 32px;
+    border: 1px solid rgba(183,156,255,.3);
+    border-radius: 20px;
+    background: rgba(139,111,209,.1);
+  }
+
+  .pulsante {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 15px 46px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #5b2bb5, #9d6ff0, #c9a9ff);
+    background-size: 200% 100%;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: 0 1px 6px rgba(40,10,90,.6);
+    box-shadow: 0 0 24px rgba(183,156,255,.55);
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .pulsante::before { content: "✦  "; }
+  .pulsante::after  { content: "  ✦"; }
+
+  .pulsante:hover,
+  .pulsante:focus-visible {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 44px rgba(201,169,255,.9);
+  }
+
+  .pulsante:hover { animation: riflesso 1.2s ease; }
+
+  @keyframes riflesso {
+    50% { background-position: 100% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulsante:hover { animation: none; }
+  }
+
+  /* ---------- Solo pagina Telegram: quadrati e piccoli ---------- */
+  .telegram .f { width: min(130px, calc((100% - 28px) / 3)); }
+  .telegram .t { aspect-ratio: 1 / 1; }
+
+
+  /* ---------- Cerca ---------- */
+  #cerca {
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 24px;
+    padding: 12px 20px;
+    border: 1px solid rgba(183,156,255,.5);
+    border-radius: 30px;
+    background: rgba(139,111,209,.12);
+    color: #f4f1fb;
+    font: inherit;
+  }
+
+  #risultati a { display: block; padding: 6px; }
+  #risultati:not(:empty) { margin-bottom: 24px; }
+
 </style>
 </head>
 
@@ -240,14 +253,9 @@
 <svg class="sky" viewBox="0 0 1904 803" aria-hidden="true">
   <defs>
     <path id="stella" fill="#fff" d="M0-9C1.2-2 2-1.2 9 0 2 1.2 1.2 2 0 9-1.2 2-2 1.2-9 0-2-1.2-1.2-2 0-9Z"/>
-
-    <!-- questo crea l'alone luminoso -->
     <filter id="star-glow" x="-250%" y="-250%" width="600%" height="600%">
       <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
 
@@ -257,13 +265,13 @@
 
   <!-- le 7 stelle -->
   <g filter="url(#star-glow)">
-    <use href="#stella" transform="translate(1372,108) scale(1.6)"/>
-    <use href="#stella" transform="translate(1490,178) scale(1.3)"/>
-    <use href="#stella" transform="translate(1522,253) scale(1.15)"/>
-    <use href="#stella" transform="translate(1573,345) scale(1.35)"/>
-    <use href="#stella" transform="translate(1538,425) scale(1.15)"/>
-    <use href="#stella" transform="translate(1748,460) scale(1.4)"/>
-    <use href="#stella" transform="translate(1663,528) scale(1.2)"/>
+  <use href="#stella" transform="translate(1372,108) scale(1.6)"/>
+  <use href="#stella" transform="translate(1490,178) scale(1.3)"/>
+  <use href="#stella" transform="translate(1522,253) scale(1.15)"/>
+  <use href="#stella" transform="translate(1573,345) scale(1.35)"/>
+  <use href="#stella" transform="translate(1538,425) scale(1.15)"/>
+  <use href="#stella" transform="translate(1748,460) scale(1.4)"/>
+  <use href="#stella" transform="translate(1663,528) scale(1.2)"/>
   </g>
 </svg>
 
@@ -295,7 +303,14 @@ const MAGAZINE = "https://btstheeternalitalia.github.io/the-eternal-magazine/ind
 const IMG = {
   "Contenuti BTS":           "bts.jpeg",
   "Contenuti artisti K-pop": "kpop.jpeg",
-  "Magazine":                "magazine.jpeg"
+  "Magazine":                "magazine.jpeg",
+
+  // riquadri della pagina Telegram
+  "Canale rilasci":          "rilasci.jpeg",
+  "Canale contenuti BTS":    "canale-bts.jpeg",
+  "Chatroom":                "chatroom.jpeg",
+  "Canale K-pop":            "canale-kpop.jpeg",
+  "Gruppo lettura":          "lettura.jpeg"
 };
 
 
@@ -377,7 +392,8 @@ function paginaIniziale() {
 
     <h1 class="titolo" aria-label="BTS The Eternal Italia">⟭⟬ 𝐁𝐓𝐒 𝓣𝓱𝓮 𝓔𝓽𝓮𝓻𝓷𝓪𝓵 ɪᴛᴀʟɪᴀ ⟬⟭</h1>
 
-    <h2></h2>
+    <input id="cerca" type="search" placeholder="Cerca nel sito…" aria-label="Cerca nel sito">
+    <div id="risultati" aria-live="polite"></div>
 
     ${grid([
       folder("Contenuti BTS", "#bts"),
@@ -425,6 +441,42 @@ function paginaChiSiamo() {
 }
 
 
+// ---------- Cerca nel sito ----------
+// toglie maiuscole e accenti, per trovare più facilmente
+const semplice = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// elenco di tutto quello che si può cercare: [nome, link]
+function elenco() {
+  const voci = [
+    ["Chi siamo", "#chi-siamo"],
+    ["Contenuti BTS", "#bts"],
+    ["Contenuti artisti K-pop", "#kpop"],
+    ["Magazine", MAGAZINE],
+    ...Object.entries(SOCIAL)
+  ];
+
+  for (const [nome, id] of Object.entries({ ...BTS, ...KPOP })) {
+    voci.push([nome, "#" + id]);
+    for (const [titolo, u] of VIDEO[id] || []) {
+      voci.push([`${titolo} (${nome})`, u || "#" + id]);
+    }
+  }
+  return voci;
+}
+
+// mostra i risultati mentre si scrive
+addEventListener("input", e => {
+  if (e.target.id !== "cerca") return;
+
+  const q = semplice(e.target.value.trim());
+  const trovati = q ? elenco().filter(([n]) => semplice(n).includes(q)) : [];
+
+  document.getElementById("risultati").innerHTML = trovati
+    .map(([n, u]) => u.startsWith("#") ? `<a href="${u}">${n}</a>` : bottone(n, u))
+    .join("") || (q ? "<p>Nessun risultato.</p>" : "");
+});
+
+
 // sceglie quale pagina mostrare
 function show() {
   const h = location.hash.slice(1);
@@ -440,9 +492,11 @@ function show() {
 
   } else if (h === "telegram") {
     out = back() + "<h1>Telegram</h1>"
+        + `<div class="telegram">`
         + grid(Object.entries(SOCIAL)
             .filter(([t, u]) => u.includes("t.me"))
-            .map(([t, u]) => link(t, u)));
+            .map(([t, u]) => link(t, u)))
+        + `</div>`;
 
   } else if (h === "bts") {
     out = back() + "<h1>Contenuti BTS</h1>" + folders(BTS);
