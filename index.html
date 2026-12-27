@@ -262,6 +262,24 @@
   #risultati a:hover { background: rgba(183,156,255,.18); }
   #risultati p { margin: 8px 12px; }
 
+  /* ---------- Pulsanti delle cartelle BTS ---------- */
+  .cartelle {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .cartelle .pulsante {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+    padding: 14px 16px;
+    font-size: .85rem;
+    letter-spacing: .08em;
+  }
+
 </style>
 </head>
 
@@ -340,10 +358,34 @@ const IMG = {
 // ---------- Le cartelle ----------
 // A sinistra il nome che si vede, a destra il nome nell'indirizzo
 const BTS = {
-  "Documentari":     "documentari",
-  "Bangtan TV":      "bangtan-tv",
-  "Bon Voyage":      "bon-voyage",
-  "Altri contenuti": "altro"
+  "Memories": "memories",
+  "No Sub": "no-sub",
+  "Interviste": "interviste",
+  "Live": "live",
+  "Variety": "variety",
+  "Bon Voyage": "bon-voyage",
+  "Bangtan TV": "bangtan-tv",
+  "American Hustle Life": "american-hustle-life",
+  "Cover, demo e non ufficiali": "cover-demo-e-non-ufficiali",
+  "Season's Greetings": "seasons-greetings",
+  "Run BTS 2.0": "run-bts-2-0",
+  "Log": "log",
+  "Arirang": "arirang",
+  "Docuserie": "docuserie",
+  "Rise of Bangtan": "rise-of-bangtan",
+  "Documentari": "documentari",
+  "Special": "special",
+  "Concerti": "concerti",
+  "Love Yourself": "love-yourself",
+  "Japan Fan Club": "japan-fan-club",
+  "Kian's B&B": "kians-b-b",
+  "SOWOOZOO": "sowoozoo",
+  "Jinny's Kitchen": "jinnys-kitchen",
+  "Season Package": "season-package",
+  "In the Soop": "in-the-soop",
+  "Permission to Dance": "permission-to-dance",
+  "Suchwita": "suchwita",
+  "ARMY Zone": "army-zone"
 };
 
 const KPOP = {
@@ -540,7 +582,10 @@ function show() {
         + `</div>`;
 
   } else if (h === "bts") {
-    out = back() + "<h1>Contenuti BTS</h1>" + folders(BTS);
+    out = back() + "<h1>Contenuti BTS</h1>"
+        + `<div class="cartelle">`
+        + Object.entries(BTS).map(([t, id]) => `<a class="pulsante" href="#${id}">${t}</a>`).join("")
+        + `</div>`;
 
   } else if (h === "kpop") {
     out = back() + "<h1>Contenuti K-pop</h1>" + folders(KPOP);
