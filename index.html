@@ -12,6 +12,10 @@
      ============================================================ -->
 <style>
 
+.artisti .f {
+  width: min(200px, calc((100% - 28px) / 3));
+}
+     
 .cartelle {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -626,7 +630,8 @@ function show() {
         + `</div>`;
 
   } else if (h === "kpop") {
-    out = back() + "<h1>Contenuti K-pop</h1>" + folders(KPOP);
+   out = back() + "<h1>Contenuti K-pop</h1>"
+        + `<div class="artisti">` + folders(KPOP) + `</div>`;
 
   } else if (nome) {
     // dentro una singola cartella
