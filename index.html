@@ -12,32 +12,6 @@
      ============================================================ -->
 <style>
 
-.artisti .f {
-  width: min(200px, calc((100% - 28px) / 3));
-}
-     
-.cartelle {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
-  margin-top: 28px;
-}
-
-.cartelle a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 14px;
-  border: 1px solid rgba(183,156,255,.35);
-  border-radius: 30px;
-  background: rgba(139,111,209,.12);
-  color: #f4f1fb;
-  font-size: .85rem;
-  text-decoration: none;
-}
-
-.cartelle a:hover { background: rgba(139,111,209,.4); }
-     
   /* ---------- Base della pagina ---------- */
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -291,19 +265,39 @@
   /* ---------- Pulsanti delle cartelle BTS ---------- */
   .cartelle {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
     margin-top: 28px;
   }
 
-  .cartelle .pulsante {
+  .cartelle a {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 0;
-    padding: 14px 16px;
+    padding: 10px 14px;
+    border: 1px solid rgba(183,156,255,.35);
+    border-radius: 30px;
+    background: rgba(139,111,209,.12);
+    color: #f4f1fb;
     font-size: .85rem;
-    letter-spacing: .08em;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+
+  .cartelle a:hover,
+  .cartelle a:focus-visible {
+    background: rgba(139,111,209,.4);
+    border-color: #b79cff;
+  }
+
+  /* ---------- Artisti K-pop e schede ---------- */
+  .artisti .f { width: min(200px, calc((100% - 28px) / 3)); }
+
+  .locandina {
+    display: block;
+    width: min(280px, 100%);
+    margin: 16px auto 24px;
   }
 
 </style>
@@ -379,120 +373,417 @@ const IMG = {
   "Canale K-pop":            "canale-kpop.jpeg",
   "Gruppo lettura":          "lettura.jpeg",
 
-     // artisti K-pop
-  "aespa":          "aespa.jpeg",
-  "ASTRO":          "astro.jpeg",
-  "ATEEZ":          "ateez.jpeg",
-  "BLACKPINK":      "blackpink.jpeg",
-  "BTOB":           "btob.jpeg",
-  "ENHYPEN":        "enhypen.jpeg",
-  "EXO":            "exo.jpeg",
-  "IU":             "iu.jpeg",
-  "Lucas":          "lucas.jpeg",
-  "MAMAMOO":        "mamamoo.jpeg",
-  "NCT":            "nct.jpeg",
-  "SEVENTEEN":      "seventeen.jpeg",
-  "Starlight Boys": "starlight-boys.jpeg",
-  "Stray Kids":     "stray-kids.jpeg",
-  "TXT":            "txt.jpeg",
-  "WayV":           "wayv.jpeg",
- "&TEAM": "and-team.jpeg",
-  "AB6IX": "ab6ix.jpeg",
-  "GOT7":  "got7.jpeg",
-  "SF9":   "sf9.jpeg"
+  // artisti K-pop
+  "&TEAM":            "and-team.jpeg",
+  "aespa":            "aespa.jpeg",
+  "ASTRO":            "astro.jpeg",
+  "BLACKPINK":        "blackpink.jpeg",
+  "BTOB":             "btob.jpeg",
+  "ENHYPEN":          "enhypen.jpeg",
+  "EXO":              "exo.jpeg",
+  "IU":               "iu.jpeg",
+  "Lucas":            "lucas.jpeg",
+  "MAMAMOO":          "mamamoo.jpeg",
+  "NCT":              "nct.jpeg",
+  "SEVENTEEN":        "seventeen.jpeg",
+  "Starlight Boys":   "starlight-boys.jpeg",
+  "Stray Kids":       "stray-kids.jpeg",
+  "TXT":              "txt.jpeg",
+  "WayV":             "wayv.jpeg"
 };
+
 
 // ---------- Le cartelle ----------
 // A sinistra il nome che si vede, a destra il nome nell'indirizzo
 const BTS = {
-  "Memories": "memories", "No Sub": "no-sub", "Interviste": "interviste",
-  "Live": "live", "Variety": "variety", "Bon Voyage": "bon-voyage",
-  "Bangtan TV": "bangtan-tv", "American Hustle Life": "american-hustle-life",
-  "Cover, demo e non ufficiali": "cover-demo", "Season's Greetings": "seasons-greetings",
-  "Run BTS 2.0": "run-bts", "Log": "log", "Arirang": "arirang",
-  "Docuserie": "docuserie", "Rise of Bangtan": "rise-of-bangtan",
-  "Documentari": "documentari", "Special": "special", "Concerti": "concerti",
-  "Love Yourself": "love-yourself", "Japan Fan Club": "japan-fan-club",
-  "Kian's B&B": "kians-bnb", "SOWOOZOO": "sowoozoo", "Jinny's Kitchen": "jinnys-kitchen",
-  "Season Package": "season-package", "In the Soop": "in-the-soop",
-  "Permission to Dance": "permission-to-dance", "Suchwita": "suchwita",
+  "Memories": "memories",
+  "No Sub": "no-sub",
+  "Interviste": "interviste",
+  "Live": "live",
+  "Variety": "variety",
+  "Bon Voyage": "bon-voyage",
+  "Bangtan TV": "bangtan-tv",
+  "American Hustle Life": "american-hustle-life",
+  "Cover, demo e non ufficiali": "cover-demo-e-non-ufficiali",
+  "Season's Greetings": "seasons-greetings",
+  "Run BTS 2.0": "run-bts-2-0",
+  "Log": "log",
+  "Arirang": "arirang",
+  "Docuserie": "docuserie",
+  "Rise of Bangtan": "rise-of-bangtan",
+  "Documentari": "documentari",
+  "Special": "special",
+  "Concerti": "concerti",
+  "Love Yourself": "love-yourself",
+  "Japan Fan Club": "japan-fan-club",
+  "Kian's B&B": "kians-b-b",
+  "SOWOOZOO": "sowoozoo",
+  "Jinny's Kitchen": "jinnys-kitchen",
+  "Season Package": "season-package",
+  "In the Soop": "in-the-soop",
+  "Permission to Dance": "permission-to-dance",
+  "Suchwita": "suchwita",
   "ARMY Zone": "army-zone"
 };
 
 const KPOP = {
-  "&TEAM": "and-team",
-  "AB6IX": "ab6ix",
-  "aespa": "aespa",
-  "ASTRO": "astro",
-  "ATEEZ": "ateez",
-  "BLACKPINK": "blackpink",
-  "BTOB": "btob",
-  "ENHYPEN": "enhypen",
-  "EXO": "exo",
-  "GOT7": "got7",
-  "IU": "iu",
-  "Lucas": "lucas",
-  "MAMAMOO": "mamamoo",
-  "NCT": "nct",
-  "SEVENTEEN": "seventeen",
-  "SF9": "sf9",
-  "Starlight Boys": "starlight-boys",
-  "Stray Kids": "stray-kids",
-  "TXT": "txt",
-  "WayV": "wayv"
+  "&TEAM":            "and-team",
+  "aespa":            "aespa",
+  "ASTRO":            "astro",
+  "BLACKPINK":        "blackpink",
+  "BTOB":             "btob",
+  "ENHYPEN":          "enhypen",
+  "EXO":              "exo",
+  "IU":               "iu",
+  "Lucas":            "lucas",
+  "MAMAMOO":          "mamamoo",
+  "NCT":              "nct",
+  "SEVENTEEN":        "seventeen",
+  "Starlight Boys":   "starlight-boys",
+  "Stray Kids":       "stray-kids",
+  "TXT":              "txt",
+  "WayV":             "wayv"
 };
 
 
 // ---------- I contenuti dentro le cartelle ----------
-// Ogni riga: ["Titolo", "link Telegram"],
+// Solo i titoli: la descrizione e i link vanno in SCHEDE
 const VIDEO = {
   "documentari": [
-    ["Titolo di esempio", ""]
+    "Titolo di esempio"
   ],
+
   "bon-voyage": [
-    ["Stagione 1", ""],
-    ["Stagione 2", ""]
+    "Stagione 1",
+    "Stagione 2"
   ],
-       "and-team": [["&Audition", ""], ["I-LAND", ""]],
-  "ab6ix": [["My 20th Twenty", ""]],
-  "aespa": [["Agents of Mystery S1", ""]],
+
+  "and-team": [
+    "I-LAND"
+  ],
+
+  "aespa": [
+    "Agents of Mystery S1"
+  ],
+
   "astro": [
-    ["A Good Day To Be a Dog", ""], ["Stargazer: Astroscope", ""], ["Memory of The Moon", ""],
-    ["Top Management", ""], ["The Mermaid Prince", ""], ["True Beauty", ""]
+    "Stargazer: Astroscope",
+    "Memory of The Moon"
   ],
-  "ateez": [["Ateez 1n2d", ""], ["Wanteez", ""], ["Fill In The Blank Ep1", ""], ["Imitation", ""]],
-  "blackpink": [["Light Up The Sky", ""], ["Blackpink: The Movie", ""], ["Apartment404", ""], ["Boyfriend on Demand", ""]],
-  "btob": [["BtoB Time: Be Together The Movie", ""]],
+
+  "blackpink": [
+    "Light Up The Sky",
+    "Blackpink: The Movie",
+    "Apartment404",
+    "Boyfriend on Demand"
+  ],
+
+  "btob": [
+    "BtoB Time: Be Together The Movie"
+  ],
+
   "enhypen": [
-    ["I-LAND", ""], ["EN-DRAMA", ""], ["EN O'CLOCK", ""],
-    ["TXT & Enhypen Playground", ""], ["TXT & Enhypen Documentary", ""]
+    "I-LAND"
   ],
+
   "exo": [
-    ["All That We Loved", ""], ["Dokgo Rewind", ""], ["EXO: Next Door", ""],
-    ["New World", ""], ["The Universe Star", ""], ["The Manipulated", ""]
+    "Dokgo Rewind",
+    "New World",
+    "The Manipulated"
   ],
-  "got7": [["Dream Knight", ""]],
+
   "iu": [
-    ["IU's Palette Ep14", ""], ["IU's Palette Ep19", ""], ["IU's Palette Ep24", ""],
-    ["Dream (2023)", ""], ["IUTV - Dream Behind", ""]
+    "IU's Palette Ep14",
+    "IU's Palette Ep19",
+    "IU's Palette Ep24",
+    "Dream (2023)",
+    "IUTV - Dream Behind"
   ],
-  "lucas": [["Documentary", ""]],
-  "mamamoo": [["MyCon - Movie", ""]],
-  "nct": [["Dear.M", ""], ["How To Hate You", ""], ["NCT127: The Lost Boys", ""], ["NCT DREAM The Movie", ""]],
+
+  "lucas": [
+    "Documentary"
+  ],
+
+  "mamamoo": [
+    "MyCon - Movie"
+  ],
+
+  "nct": [
+    "NCT127: The Lost Boys",
+    "NCT DREAM The Movie"
+  ],
+
   "seventeen": [
-    ["Hit The Road", ""], ["Going Seventeen 2020", ""], ["Going Seventeen 2021-2022", ""],
-    ["Going Seventeen 2023", ""], ["Going Seventeen 2024", ""], ["SVT In The Soop S1", ""],
-    ["SVT In The Soop S2", ""], ["Magic Hour SVT", ""], ["Nana Tour [Full ver]", ""],
-    ["Tour Follow Again", ""], ["Power Of Love: The Movie", ""]
+    "SVT In The Soop S1",
+    "SVT In The Soop S2",
+    "Magic Hour SVT",
+    "Nana Tour [Full ver]",
+    "Tour Follow Again",
+    "Power Of Love: The Movie"
   ],
-  "sf9": [["My 20th Twenty", ""], ["Doom at Your Service", ""], ["Imitation", ""]],
-  "starlight-boys": [["Starlight Boys", ""]],
-  "stray-kids": [["ONLINE UNVEIL GO生", ""], ["I-DAYS IN MILAN", ""], ["The DominATE Experience Film", ""]],
+
+  "starlight-boys": [
+    "Starlight Boys"
+  ],
+
+  "stray-kids": [
+    "ONLINE UNVEIL GO生",
+    "I-DAYS IN MILAN",
+    "The DominATE Experience Film"
+  ],
+
   "txt": [
-    ["Our Lost Summer", ""], ["Apartment404 [Ep4]", ""], ["Apartment404 [Ep8]", ""],
-    ["TXT & Enhypen Playground", ""], ["TXT & Enhypen Documentary", ""], ["Yeonjun's Make It Happen", ""]
+    "Our Lost Summer",
+    "Apartment404 [Ep4]",
+    "Apartment404 [Ep8]",
+    "Yeonjun's Make It Happen"
   ],
-  "wayv": [["The Silence of Idol", ""]]
+
+  "wayv": [
+    "The Silence of Idol"
+  ]
+};
+
+
+// ============================================================
+// LE SCHEDE: qui scrivi descrizione e dove trovare ogni contenuto
+// Esempio:  descrizione: "Testo qui",
+//           dove: [["Telegram", "https://..."], ["YouTube", "https://..."]]
+// ============================================================
+const SCHEDE = {
+  "Titolo di esempio": {
+    foto: "titolo-di-esempio.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Stagione 1": {
+    foto: "stagione-1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Stagione 2": {
+    foto: "stagione-2.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "I-LAND": {
+    foto: "i-land.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Agents of Mystery S1": {
+    foto: "agents-of-mystery-s1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Stargazer: Astroscope": {
+    foto: "stargazer-astroscope.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Memory of The Moon": {
+    foto: "memory-of-the-moon.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Light Up The Sky": {
+    foto: "light-up-the-sky.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Blackpink: The Movie": {
+    foto: "blackpink-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Apartment404": {
+    foto: "apartment404.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Boyfriend on Demand": {
+    foto: "boyfriend-on-demand.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BtoB Time: Be Together The Movie": {
+    foto: "btob-time-be-together-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Dokgo Rewind": {
+    foto: "dokgo-rewind.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "New World": {
+    foto: "new-world.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "The Manipulated": {
+    foto: "the-manipulated.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IU's Palette Ep14": {
+    foto: "ius-palette-ep14.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IU's Palette Ep19": {
+    foto: "ius-palette-ep19.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IU's Palette Ep24": {
+    foto: "ius-palette-ep24.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Dream (2023)": {
+    foto: "dream-2023.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IUTV - Dream Behind": {
+    foto: "iutv-dream-behind.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Documentary": {
+    foto: "documentary.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "MyCon - Movie": {
+    foto: "mycon-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "NCT127: The Lost Boys": {
+    foto: "nct127-the-lost-boys.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "NCT DREAM The Movie": {
+    foto: "nct-dream-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "SVT In The Soop S1": {
+    foto: "svt-in-the-soop-s1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "SVT In The Soop S2": {
+    foto: "svt-in-the-soop-s2.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Magic Hour SVT": {
+    foto: "magic-hour-svt.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Nana Tour [Full ver]": {
+    foto: "nana-tour-full-ver.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Tour Follow Again": {
+    foto: "tour-follow-again.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Power Of Love: The Movie": {
+    foto: "power-of-love-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Starlight Boys": {
+    foto: "starlight-boys.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "ONLINE UNVEIL GO生": {
+    foto: "online-unveil-go.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "I-DAYS IN MILAN": {
+    foto: "i-days-in-milan.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "The DominATE Experience Film": {
+    foto: "the-dominate-experience-film.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Our Lost Summer": {
+    foto: "our-lost-summer.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Apartment404 [Ep4]": {
+    foto: "apartment404-ep4.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Apartment404 [Ep8]": {
+    foto: "apartment404-ep8.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Yeonjun's Make It Happen": {
+    foto: "yeonjuns-make-it-happen.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "The Silence of Idol": {
+    foto: "the-silence-of-idol.jpeg",
+    descrizione: "",
+    dove: []
+  }
 };
 
 
@@ -519,6 +810,33 @@ const link = (t, u) => u
 
 // mette i riquadri in fila
 const grid = x => `<div class="grid">${x.join("")}</div>`;
+
+// riquadro di un contenuto: apre la sua scheda
+const riquadro = (t, id, i) => {
+  const foto = SCHEDE[t]?.foto;
+  const stile = foto
+    ? `style="background-image:url('${foto}'),linear-gradient(160deg,#8d5bd6,#2c0f5c)">`
+    : `>💜`;
+  return `<a class="f" href="#scheda/${id}/${i}"><span class="t" ${stile}</span>${t}</a>`;
+};
+
+// la pagina della scheda
+function paginaScheda(h) {
+  const [, id, i] = h.split("/");
+  const t = VIDEO[id]?.[i];
+  if (!t) return paginaIniziale();
+
+  const s = SCHEDE[t] || {};
+  const posti = (s.dove || []).filter(([, u]) => u);
+
+  return back(id, "i contenuti") + `<h1>${t}</h1>`
+    + (s.foto ? `<img class="locandina" src="${s.foto}" alt="" onerror="this.remove()">` : "")
+    + `<p class="testo">${s.descrizione || "Descrizione in arrivo."}</p>`
+    + (posti.length
+        ? "<h2>Dove trovarlo</h2>"
+          + posti.map(([n, u]) => `<a class="pulsante" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" ")
+        : "");
+}
 
 const folders = o => grid(Object.entries(o).map(([t, id]) => folder(t, "#" + id)));
 
@@ -612,9 +930,9 @@ function elenco() {
 
   for (const [nome, id] of Object.entries({ ...BTS, ...KPOP })) {
     voci.push([nome, "#" + id]);
-    for (const [titolo, u] of VIDEO[id] || []) {
-      voci.push([`${titolo} (${nome})`, u || "#" + id]);
-    }
+    (VIDEO[id] || []).forEach((titolo, i) => {
+      voci.push([`${titolo} (${nome})`, `#scheda/${id}/${i}`]);
+    });
   }
   return voci;
 }
@@ -669,16 +987,19 @@ function show() {
             .map(([t, u]) => link(t, u)))
         + `</div>`;
 
+  } else if (h.startsWith("scheda/")) {
+    out = paginaScheda(h);
+
   } else if (h === "bts") {
     out = back() + "<h1>Contenuti BTS</h1>"
         + `<div class="cartelle">`
         + Object.entries(BTS)
-            .sort(([a], [b]) => a.localeCompare(b, "it"))
+            .sort(([a], [b]) => a.localeCompare(b, "it"))   // ordine alfabetico
             .map(([t, id]) => `<a href="#${id}">${t}</a>`).join("")
         + `</div>`;
 
   } else if (h === "kpop") {
-   out = back() + "<h1>Contenuti K-pop</h1>"
+    out = back() + "<h1>Contenuti K-pop</h1>"
         + `<div class="artisti">` + folders(KPOP) + `</div>`;
 
   } else if (nome) {
@@ -688,10 +1009,10 @@ function show() {
       : back("kpop", "contenuti K-pop");
 
     const contenuti = VIDEO[h]
-      ? grid(VIDEO[h].map(([t, u]) => link(t, u)))
+      ? grid(VIDEO[h].map((t, i) => riquadro(t, h, i)))
       : "<p>I contenuti di questa cartella arriveranno presto.</p>";
 
- out = indietro + `<h1>${nome}</h1>`
+    out = indietro + `<h1>${nome}</h1>`
         + (Object.values(KPOP).includes(h)
             ? `<div class="artisti">${contenuti}</div>`
             : contenuti);
