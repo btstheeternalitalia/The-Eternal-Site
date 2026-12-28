@@ -445,6 +445,22 @@ const VIDEO = {
     ["Stagione 1", ""],
     ["Stagione 2", ""]
   ]
+       "aespa":      [["aespa 1", ""]],
+  "astro":      [["ASTRO 1", ""], ["ASTRO 2", ""]],
+  "ateez":      [["ATEEZ 1", ""]],
+  "blackpink":  [["BLACKPINK 1", ""], ["BLACKPINK 2", ""], ["BLACKPINK 3", ""], ["BLACKPINK 4", ""]],
+  "enhypen":    [["ENHYPEN 1", ""]],
+  "exo":        [["EXO 1", ""], ["EXO 2", ""], ["EXO 3", ""]],
+  "iu":         [["IU 1", ""], ["IU 2", ""], ["IU 3", ""], ["IU 4", ""], ["IU 5", ""]],
+  "lucas":      [["Lucas 1", ""]],
+  "mamamoo":    [["MAMAMOO 1", ""]],
+  "nct":        [["NCT 1", ""], ["NCT 2", ""]],
+  "seventeen":  [["SEVENTEEN 1", ""], ["SEVENTEEN 2", ""], ["SEVENTEEN 3", ""], ["SEVENTEEN 4", ""], ["SEVENTEEN 5", ""], ["SEVENTEEN 6", ""]],
+  "stray-kids": [["Stray Kids 1", ""], ["Stray Kids 2", ""], ["Stray Kids 3", ""]],
+  "txt":        [["TXT 1", ""], ["TXT 2", ""], ["TXT 3", ""]],
+  "wayv":       [["WayV 1", ""]],
+  "btob":           [["BTOB 1", ""]],
+  "starlight-boys": [["Starlight Boys 1", ""]]
 };
 
 
@@ -643,7 +659,10 @@ function show() {
       ? grid(VIDEO[h].map(([t, u]) => link(t, u)))
       : "<p>I contenuti di questa cartella arriveranno presto.</p>";
 
-    out = indietro + `<h1>${nome}</h1>` + contenuti;
+ out = indietro + `<h1>${nome}</h1>`
+        + (Object.values(KPOP).includes(h)
+            ? `<div class="artisti">${contenuti}</div>`
+            : contenuti);
 
   } else {
     out = paginaIniziale();
