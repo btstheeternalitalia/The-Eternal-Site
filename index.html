@@ -462,9 +462,53 @@ const IMG = {
 
 // ---------- FAQ: ["Domanda", "Risposta"] ----------
 const FAQ = [
-  ["Dove trovo i vostri contenuti?", "Scrivi qui la risposta."],
-  ["I contenuti sono gratuiti?",     "Scrivi qui la risposta."],
-  ["Come posso entrare nel team?",   "Scrivi qui la risposta."]
+  ["Come posso entrare nei vostri canali Telegram?",
+   "In alto nel sito trovi i link diretti a tutti i nostri canali! Ti basterà inviare una richiesta di accesso e attendere che venga approvata. Ti chiediamo soltanto di non inviare più richieste per lo stesso canale: verrai accettato appena possibile! Per entrare segui i passaggi cliccando qui. <br><a class=\"pulsante\" href=\"https://t.me/RichiestaCanaliTheEternalFansub\" target=\"_blank\" rel=\"noopener\">Clicca qui</a>"],
+
+  ["Ho fatto richiesta di accesso al canale: quando verrà accettata?",
+   "Le richieste di accesso vengono approvate esclusivamente dalle due fondatrici del fansub, quindi è necessario attendere che una di loro sia online. Inoltre, per proteggere i nostri canali, effettuiamo alcuni controlli sugli account in attesa di approvazione, così da prevenire l'ingresso di bot o profili potenzialmente dannosi. Ti chiediamo quindi un po' di pazienza!"],
+
+  ["Posso iscrivermi a tutti i vostri canali o devo sceglierne soltanto uno?",
+   "Puoi entrare liberamente in tutti i canali che desideri! Ognuno offre contenuti e aggiornamenti diversi, quindi sentiti libera di seguirli tutti oppure di scegliere quelli che ti interessano maggiormente. E se non chiediamo troppo, non dimenticare di lasciare un like ai nostri contenuti: è un piccolo gesto che ci fa sempre molto piacere! 💜"],
+
+  ["Ci sono canali a cui è obbligatorio iscriversi oppure posso scegliere liberamente a quali partecipare?",
+   "In passato chiedevamo a tutti di iscriversi anche al Canale Rilasci, per assicurarci che nessuno perdesse le nuove pubblicazioni. Oggi, però, questa iscrizione non è più obbligatoria: sei libera di scegliere i canali che preferisci seguire, in base ai tuoi interessi e alle tue esigenze."],
+
+  ["È necessario iscriversi anche alla chatroom?",
+   "Non proprio. La nostra chatroom è uno spazio dedicato a chi ha voglia di fare due chiacchiere con altre ARMY, conoscersi, scambiarsi saluti, condividere foto e video e parlare dei propri interessi. L'iscrizione è facoltativa: se ti piace l'idea di far parte anche della nostra piccola community, ti aspettiamo!"],
+
+  ["Posso invitare altre amiche ARMY a entrare nei vostri canali?",
+   "Certo che sì! Più siamo, meglio è! 💜 Puoi condividere con loro il link del nostro sito oppure quello del nostro Linktree, dove troveranno tutti i collegamenti utili per conoscerci e richiedere l'accesso ai nostri canali."],
+
+  ["Come posso rimanere aggiornata sulle vostre nuove pubblicazioni?",
+   "Il modo più semplice è iscriverti al nostro Canale Rilasci e attivare le notifiche dei nostri canali: in questo modo riceverai un avviso ogni volta che pubblicheremo un nuovo contenuto e non rischierai di perderti le nostre uscite!"]
+];
+
+// ---------- FAQ: contenuti e traduzioni ----------
+const FAQ_CONTENUTI = [
+  ["Come posso vedere i vostri contenuti sottotitolati in italiano?",
+   "Puoi accedere a tutti i nostri contenuti direttamente attraverso i canali Telegram, sia da smartphone che da PC o Smart TV. Al momento Telegram è l'unica piattaforma attraverso cui è possibile guardarli."],
+
+  ["I vostri contenuti sono gratuiti o è necessario pagare un abbonamento?",
+   "Tutti i nostri contenuti sono completamente gratuiti! Siamo un team di volontarie che dedica il proprio tempo libero alle traduzioni, spinto esclusivamente dalla passione per i BTS e per il mondo K-pop. Non è previsto alcun abbonamento o pagamento."],
+
+  ["Posso scaricare i video sul mio dispositivo per guardarli offline?",
+   "Purtroppo no! Per tutelare il nostro lavoro e limitare la diffusione non autorizzata dei contenuti, il download dei video non è consentito. Ti chiediamo di guardarli direttamente attraverso i nostri canali Telegram."],
+
+  ["Dove posso trovare il catalogo completo dei vostri contenuti?",
+   "Puoi consultare il catalogo direttamente qui sul nostro sito oppure trovare l'indice completo fissato in alto nei nostri canali Telegram."],
+
+  ["Posso suggerirvi un programma o un video dei BTS da tradurre?",
+   "Certo che sì! Prendiamo sempre in considerazione i suggerimenti e le richieste dei nostri iscritti. Puoi proporci i contenuti che vorresti vedere tradotti direttamente nella chatroom: valuteremo ogni richiesta e, quando possibile, cercheremo di inserirla tra i nostri progetti!"],
+
+  ["Perché alcuni contenuti non sono ancora disponibili con i sottotitoli in italiano?",
+   "Non sempre è possibile reperire sottotitoli originali o materiali di partenza da cui lavorare. Alcuni contenuti pubblicati su YouTube o destinati al fanbase giapponese, ad esempio, non dispongono di sottotitoli in altre lingue e richiedono quindi un lavoro di traduzione più lungo. Altri, invece, sono disponibili soltanto attraverso dirette o formati difficili da reperire, senza un'edizione in DVD o altri materiali utilizzabili. In alcuni casi, purtroppo, non riusciamo proprio a trovare le risorse necessarie per realizzare la traduzione."],
+
+  ["Cosa posso fare se un link non funziona o non riesco a visualizzare un contenuto?",
+   "Segnalaci il problema direttamente nella chatroom! Cercheremo di risolvere il malfunzionamento il prima possibile oppure ti aiuteremo a trovare una soluzione per accedere al contenuto."],
+
+  ["Come posso segnalarvi un eventuale errore nei sottotitoli?",
+   "Anche in questo caso, puoi scriverci nella chatroom! Ti saremo grate per ogni segnalazione e provvederemo a correggere o sostituire il file appena possibile, così da offrirti sottotitoli sempre più accurati. Non temere di farci notare eventuali errori: lavorando tante ore davanti al PC può capitare che qualcosa ci sfugga. Non ci offendiamo affatto, anzi, il vostro aiuto ci permette di migliorare! 💜"]
 ];
 
 // ---------- Tutorial: ["Titolo del passaggio", "Spiegazione", "immagine"] ----------
@@ -1954,8 +1998,13 @@ function paginaChiSiamo() {
 
 
 function paginaFaq() {
+  const elencoDomande = lista =>
+    lista.map(([d, r]) => `<details class="faq"><summary>${d}</summary><p>${r}</p></details>`).join("");
+
   return back() + "<h1>FAQ</h1>"
-    + FAQ.map(([d, r]) => `<details class="faq"><summary>${d}</summary><p>${r}</p></details>`).join("")
+    + elencoDomande(FAQ)
+    + "<h2>Contenuti e traduzioni</h2>"
+    + elencoDomande(FAQ_CONTENUTI)
     + `<p><a class="pulsante" href="#tutorial">Tutorial</a></p>`;
 }
 
@@ -1978,7 +2027,7 @@ function elenco() {
     ["Chi siamo", "#chi-siamo"],
     ["FAQ", "#faq"],
     ["Tutorial", "#tutorial"],
-    ...FAQ.map(([d]) => [d, "#faq"]),
+    ...[...FAQ, ...FAQ_CONTENUTI].map(([d]) => [d, "#faq"]),
     ["Contenuti BTS", "#bts"],
     ["Contenuti artisti K-pop", "#kpop"],
     ["Magazine", MAGAZINE],
