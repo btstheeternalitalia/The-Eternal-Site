@@ -280,11 +280,77 @@
     line-height: 1.4;
   }
 
+  /* ---------- Menu e "Torna a" ---------- */
+  .menu { padding-bottom: 0; }
+  #app  { padding-top: 0; }
+  .indietro { text-align: left; }
+
+  /* ---------- FAQ e tutorial ---------- */
+  .faq {
+    max-width: 680px;
+    margin: 0 auto 12px;
+    padding: 14px 18px;
+    border: 1px solid rgba(183,156,255,.35);
+    border-radius: 14px;
+    background: rgba(139,111,209,.1);
+    text-align: left;
+  }
+
+  .faq summary { cursor: pointer; font-weight: 700; }
+
+  .passo { max-width: 680px; margin: 0 auto 32px; }
+  .passo img { max-width: 100%; border-radius: 10px; }
+
+  /* ---------- SFONDI ---------- */
+  /* A: viola sfumato e morbido */
+  body.sfondo-a {
+    background:
+      /* blu scuro dietro la costellazione (in alto a destra) */
+      radial-gradient(ellipse 120% 90% at 100% 0%, #0b0a1c 0%, rgba(11,10,28,.85) 20%, rgba(11,10,28,.45) 50%, rgba(11,10,28,.15) 75%, transparent 100%),
+      /* zona luminosa, come il centro della galassia */
+      radial-gradient(ellipse 65% 45% at 66% 68%, rgba(236,190,255,.45) 0%, rgba(205,135,245,.3) 30%, rgba(180,100,230,.1) 65%, transparent 100%),
+      /* viola intenso */
+      radial-gradient(ellipse 100% 65% at 38% 52%, rgba(145,50,205,.6) 0%, rgba(135,50,200,.35) 40%, rgba(125,50,190,.1) 75%, transparent 100%),
+      /* blu */
+      radial-gradient(ellipse 90% 60% at 0% 80%, rgba(40,60,165,.6) 0%, rgba(40,55,150,.3) 45%, transparent 100%),
+      radial-gradient(ellipse 80% 50% at 55% 8%, rgba(60,70,170,.4) 0%, rgba(60,65,160,.18) 50%, transparent 100%),
+      /* violetto in alto a sinistra */
+      radial-gradient(ellipse 130% 90% at 0% 0%, rgba(150,95,225,.55) 0%, rgba(150,95,225,.3) 35%, rgba(150,95,225,.1) 65%, transparent 100%),
+      /* chiaro in basso a destra */
+      radial-gradient(ellipse 130% 90% at 100% 100%, rgba(196,150,255,.75) 0%, rgba(170,115,240,.4) 30%, rgba(150,95,225,.12) 65%, transparent 100%),
+      /* base: sfuma fino al blu in basso a sinistra */
+      linear-gradient(35deg, #0b0a1c 0%, #1a1440 30%, #2a1c58 55%, #241a4e 100%);
+    background-attachment: fixed;
+  }
+
+  /* B: nebulosa più luminosa */
+  body.sfondo-b {
+    background:
+      radial-gradient(ellipse 45% 30% at 62% 62%, rgba(225,160,240,.45), transparent),
+      radial-gradient(ellipse 75% 60% at 50% 55%, rgba(155,70,200,.55), transparent),
+      radial-gradient(ellipse 70% 40% at 30% 12%, rgba(80,90,200,.5), transparent),
+      linear-gradient(160deg, #100d35, #311760 55%, #1a0833) fixed;
+  }
+
+  /* C: la tua immagine (galaxy.jpg) */
+  body.sfondo-c { background: #140d30; }
+
+  body.sfondo-c::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(11,10,30,.3), rgba(11,10,30,.3)),
+      url("galaxy.jpg") center / cover;
+  }
+
 </style>
 </head>
 
 
-<body>
+<!-- per cambiare sfondo scrivi: sfondo-a, sfondo-b oppure sfondo-c -->
+<body class="sfondo-a">
 
 <!-- ============================================================
      PARTE 2: LO SFONDO (non serve toccarlo)
@@ -317,6 +383,18 @@
 </svg>
 
 <!-- qui dentro compaiono le pagine -->
+<!-- menu: si vede in tutte le pagine -->
+<header class="w menu">
+  <nav>
+    <a href="#chi-siamo">Chi siamo</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://www.tiktok.com/@btstheeternalitalia?_t=8oNWgh742ds&_r=1" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/bts.the.eternal.italia/?hl=it" target="_blank" rel="noopener">Instagram</a>
+    <a href="#telegram">Telegram</a>
+    <a href="https://linktr.ee/BTS.The.Eternal.ITALIA" target="_blank" rel="noopener">Linktree</a>
+  </nav>
+</header>
+
 <main class="w" id="app"></main>
 
 <!-- disclaimer: si vede in tutte le pagine -->
@@ -380,6 +458,21 @@ const IMG = {
   "TXT":              "txt.jpeg",
   "WayV":             "wayv.jpeg"
 };
+
+
+// ---------- FAQ: ["Domanda", "Risposta"] ----------
+const FAQ = [
+  ["Dove trovo i vostri contenuti?", "Scrivi qui la risposta."],
+  ["I contenuti sono gratuiti?",     "Scrivi qui la risposta."],
+  ["Come posso entrare nel team?",   "Scrivi qui la risposta."]
+];
+
+// ---------- Tutorial: ["Titolo del passaggio", "Spiegazione", "immagine"] ----------
+const TUTORIAL = [
+  ["Passaggio 1", "Scrivi qui la spiegazione.", "tutorial-1.jpeg"],
+  ["Passaggio 2", "Scrivi qui la spiegazione.", "tutorial-2.jpeg"],
+  ["Passaggio 3", "Scrivi qui la spiegazione.", "tutorial-3.jpeg"]
+];
 
 
 // ---------- Le cartelle ----------
@@ -1795,7 +1888,14 @@ const folders = o => grid(Object.entries(o).map(([t, id]) => folder(t, "#" + id)
 const bottone = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 // il "Torna a..."
-const back = (to = "home", n = "Home") => `<p><a href="#${to}">Torna a ${n}</a></p>`;
+const back = (to = "home", n = "Home") => `<p class="indietro"><a href="#${to}">← Torna a ${n}</a></p>`;
+
+// la barra di ricerca
+const CERCA = `
+    <div class="cerca-box">
+      <input id="cerca" type="search" placeholder="Cerca nel sito…" aria-label="Cerca nel sito" autocomplete="off">
+      <div id="risultati" aria-live="polite"></div>
+    </div>`;
 
 
 
@@ -1805,19 +1905,11 @@ const back = (to = "home", n = "Home") => `<p><a href="#${to}">Torna a ${n}</a><
 
 function paginaIniziale() {
   return `
-    <nav>
-      <a href="#chi-siamo">Chi siamo</a>
-      ${bottone("TikTok", SOCIAL.TikTok)}
-      ${bottone("Instagram", SOCIAL.Instagram)}
-      <a href="#telegram">Telegram</a>
-    </nav>
+
 
     <h1 class="titolo" aria-label="BTS The Eternal Italia">⟭⟬ 𝐁𝐓𝐒 𝓣𝓱𝓮 𝓔𝓽𝓮𝓻𝓷𝓪𝓵 ɪᴛᴀʟɪᴀ ⟬⟭</h1>
 
-    <div class="cerca-box">
-      <input id="cerca" type="search" placeholder="Cerca nel sito…" aria-label="Cerca nel sito" autocomplete="off">
-      <div id="risultati" aria-live="polite"></div>
-    </div>
+    ${CERCA}
 
     ${grid([
       folder("Contenuti BTS", "#bts"),
@@ -1861,6 +1953,21 @@ function paginaChiSiamo() {
 }
 
 
+function paginaFaq() {
+  return back() + "<h1>FAQ</h1>"
+    + FAQ.map(([d, r]) => `<details class="faq"><summary>${d}</summary><p>${r}</p></details>`).join("")
+    + `<p><a class="pulsante" href="#tutorial">Tutorial</a></p>`;
+}
+
+function paginaTutorial() {
+  return back("faq", "FAQ") + "<h1>Tutorial</h1>"
+    + TUTORIAL.map(([t, testo, foto]) =>
+        `<section class="passo"><h2>${t}</h2><p>${testo}</p>`
+        + `<img src="${foto}" alt="${t}" onerror="this.remove()"></section>`
+      ).join("");
+}
+
+
 // ---------- Cerca nel sito ----------
 // toglie maiuscole e accenti, per trovare più facilmente
 const semplice = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1869,6 +1976,9 @@ const semplice = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLower
 function elenco() {
   const voci = [
     ["Chi siamo", "#chi-siamo"],
+    ["FAQ", "#faq"],
+    ["Tutorial", "#tutorial"],
+    ...FAQ.map(([d]) => [d, "#faq"]),
     ["Contenuti BTS", "#bts"],
     ["Contenuti artisti K-pop", "#kpop"],
     ["Magazine", MAGAZINE],
@@ -1930,6 +2040,12 @@ function show() {
   if (h === "chi-siamo") {
     out = paginaChiSiamo();
 
+  } else if (h === "faq") {
+    out = paginaFaq();
+
+  } else if (h === "tutorial") {
+    out = paginaTutorial();
+
   } else if (h === "dove-trovarci") {
     out = back() + "<h1>Dove trovarci</h1>"
         + grid(Object.entries(SOCIAL).map(([t, u]) => link(t, u)));
@@ -1979,6 +2095,11 @@ function show() {
 
   } else {
     out = paginaIniziale();
+  }
+
+  // nelle pagine interne: ricerca sotto il "Torna a..."
+  if (!out.includes("cerca-box")) {
+    out = out.replace(/(<p class="indietro">.*?<\/p>)/, "$1" + CERCA);
   }
 
   document.getElementById("app").innerHTML = out;
