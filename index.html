@@ -285,7 +285,7 @@
   #app  { padding-top: 0; }
   .indietro { text-align: left; }
 
-  /* ---------- FAQ e tutorial ---------- */
+  /* ---------- FAQ ---------- */
   .faq {
     max-width: 680px;
     margin: 0 auto 12px;
@@ -298,8 +298,6 @@
 
   .faq summary { cursor: pointer; font-weight: 700; }
 
-  .passo { max-width: 680px; margin: 0 auto 32px; }
-  .passo img { max-width: 100%; border-radius: 10px; }
 
   /* ---------- SFONDI ---------- */
   /* A: viola sfumato e morbido */
@@ -344,6 +342,8 @@
       linear-gradient(rgba(11,10,30,.3), rgba(11,10,30,.3)),
       url("galaxy.jpg") center / cover;
   }
+
+  .faq p { text-align: justify; hyphens: auto; }
 
 </style>
 </head>
@@ -453,7 +453,7 @@ const IMG = {
   "MAMAMOO":          "mamamoo.jpeg",
   "NCT":              "nct.jpeg",
   "SEVENTEEN":        "seventeen.jpeg",
-  "Starlight Boys":   "starlight-boys.jpeg",
+  "POLARIX":          "polarix.jpeg",
   "Stray Kids":       "stray-kids.jpeg",
   "TXT":              "txt.jpeg",
   "WayV":             "wayv.jpeg"
@@ -511,14 +511,6 @@ const FAQ_CONTENUTI = [
    "Anche in questo caso, puoi scriverci nella chatroom! Ti saremo grate per ogni segnalazione e provvederemo a correggere o sostituire il file appena possibile, così da offrirti sottotitoli sempre più accurati. Non temere di farci notare eventuali errori: lavorando tante ore davanti al PC può capitare che qualcosa ci sfugga. Non ci offendiamo affatto, anzi, il vostro aiuto ci permette di migliorare! 💜"]
 ];
 
-// ---------- Tutorial: ["Titolo del passaggio", "Spiegazione", "immagine"] ----------
-const TUTORIAL = [
-  ["Passaggio 1", "Scrivi qui la spiegazione.", "tutorial-1.jpeg"],
-  ["Passaggio 2", "Scrivi qui la spiegazione.", "tutorial-2.jpeg"],
-  ["Passaggio 3", "Scrivi qui la spiegazione.", "tutorial-3.jpeg"]
-];
-
-
 // ---------- Le cartelle ----------
 // A sinistra il nome che si vede, a destra il nome nell'indirizzo
 const BTS = {
@@ -566,142 +558,58 @@ const KPOP = {
   "MAMAMOO":          "mamamoo",
   "NCT":              "nct",
   "SEVENTEEN":        "seventeen",
-  "Starlight Boys":   "starlight-boys",
+  "POLARIX":          "polarix",
   "Stray Kids":       "stray-kids",
   "TXT":              "txt",
   "WayV":             "wayv"
 };
 
 
-// ---------- I contenuti dentro le cartelle ----------
-// Solo i titoli: la descrizione e i link vanno in SCHEDE
-const VIDEO = {
-  "ateez": [
-    "ATEEZ X WONDERWALL"
+// ############################################################
+//   CONTENUTI BTS: i titoli dentro ogni cartella
+// ############################################################
+const VIDEO_BTS = {
+  // ----- Memories -----
+  "memories": [
+    "Memories 2014",
+    "Memories 2015"
   ],
 
-  "bon-voyage": [
-    "Bon Voyage 1",
-    "Bon Voyage 2",
-    "Bon Voyage 3",
-    "Bon Voyage 4"
+  // ----- No Sub -----
+  "no-sub": [
+    "No Sub"
   ],
 
-  "in-the-soop": [
-    "In the Soop 1",
-    "In the Soop 2",
-    "In the Soop: Friendcation"
+  // ----- Interviste -----
+  "interviste": [
+    "BTS and Hitman Bang",
+    "Michela Murgia e Chiara Valerio",
+    "BTS Puppy Interview",
+    "Intervista Celine",
+    "Your Soul Goes On",
+    "Apple Music",
+    "The Tonight Show di Jimmy Fallon",
+    "Let's BTS",
+    "Best Friend Lee Yoon",
+    "KBS News 9",
+    "You Quiz on the Block",
+    "MMM - Mini & Moni Music",
+    "Leemujin Service",
+    "GQ",
+    "BTS per Spotify",
+    "SWIMSIDE",
+    "Elvis Duran Show",
+    "Jung Kook per Vogue Japan",
+    "BTS per Rolling Stone",
+    "BTS per Hot Ones"
   ],
 
-  "permission-to-dance": [
-    "Permission to Dance on Stage in the USA DVD"
+  // ----- Live -----
+  "live": [
+    "Live"
   ],
 
-  "season-package": [
-    "Summer Package 2015",
-    "Summer Package 2016",
-    "Summer Package 2017",
-    "Summer Package 2018",
-    "Summer Package 2019",
-    "Winter Package 2020",
-    "Winter Package 2021"
-  ],
-
-  "jinnys-kitchen": [
-    "Jinny's Kitchen",
-    "Jinny's Kitchen Team Building"
-  ],
-
-  "jinnys-altro": [
-    "Interviste - Jinny's Kitchen",
-    "Dietro le quinte - Jinny's Kitchen",
-    "Bangtan Bomb - Jinny's Kitchen"
-  ],
-
-  "kians-bnb": [
-    "Kian's B&B"
-  ],
-
-  "japan-fan-club": [
-    "Snack Time Season 1",
-    "BTS Land Stagione 1"
-  ],
-
-  "love-yourself": [
-    "Love Yourself: Speak Yourself - The Final World Tour"
-  ],
-
-  "concerti": [
-    "Permission to Dance on Stage LA",
-    "BTS: Yet to Come in Cinemas",
-    "D-Day Movie Night con SUGA Agust D",
-    "BTS Home Party 2017",
-    "Golden Live on Stage",
-    "SUGA Agust D D-Day Tour in Giappone",
-    "Message from Jin (13 giugno 2024)",
-    "RM Live in Seoul",
-    "BTS Halloween Party",
-    "Jin Happy Special Stage",
-    "Yet to Come in Busan Live",
-    "BTS Festa 2016 Day Party",
-    "Run Seokjin Ep. Tour Encore - Day 1",
-    "Run Seokjin Ep. Tour Encore - Day 2",
-    "Run Seokjin Ep. Tour Encore - VOD"
-  ],
-
-  "special": [
-    "Jimin's Production Diary",
-    "MBTI Lab",
-    "Jung Kook Live at TSX, Times Square",
-    "Jimin Face Live",
-    "RM Tiny Desk Concert",
-    "Lights / Boy With Luv - DVD Limited Edition B",
-    "Picnic",
-    "Golden Closet Film",
-    "BTS 7 Moments",
-    "My Log in the USA: LA",
-    "Jin Echo Comeback Live",
-    "Dingo Story",
-    "BTS Now"
-  ],
-
-  "documentari": [
-    "J-Hope in the Box",
-    "SUGA: Road to D-Day",
-    "Jimin's Production Diary",
-    "Burn the Stage: The Movie",
-    "D-Day: The Original",
-    "Break the Silence: The Movie",
-    "Right People, Wrong Place",
-    "BTS: The Return"
-  ],
-
-  "docuserie": [
-    "BTS Monuments: Beyond the Star",
-    "Hope on the Street",
-    "BTS: Burn the Stage",
-    "Are You Sure?!",
-    "Bring the Soul",
-    "I Am Still",
-    "Break the Silence"
-  ],
-
-  "arirang": [
-    "Arirang: The Comeback Live",
-    "Arirang Studio Notes"
-  ],
-
-  "run-bts": [
-    "Run BTS",
-    "Run BTS 2.0",
-    "Run Seokjin"
-  ],
-
-  "seasons-greetings": [
-    "Season's Greetings 2015",
-    "Season's Greetings 2016"
-  ],
-
+  // ----- Variety -----
   "variety": [
     "Jin's Traditional Alcohol Journey",
     "IU's Palette",
@@ -727,79 +635,202 @@ const VIDEO = {
     "BTS Teaches You Korean (vlog)"
   ],
 
-  "memories": [
-    "Memories 2014",
-    "Memories 2015"
+  // ----- Bon Voyage -----
+  "bon-voyage": [
+    "Bon Voyage 1",
+    "Bon Voyage 2",
+    "Bon Voyage 3",
+    "Bon Voyage 4"
   ],
 
-  "interviste": [
-    "BTS and Hitman Bang",
-    "Michela Murgia e Chiara Valerio",
-    "BTS Puppy Interview",
-    "Intervista Celine",
-    "Your Soul Goes On",
-    "Apple Music",
-    "The Tonight Show di Jimmy Fallon",
-    "Let's BTS",
-    "Best Friend Lee Yoon",
-    "KBS News 9",
-    "You Quiz on the Block",
-    "MMM - Mini & Moni Music",
-    "Leemujin Service",
-    "GQ",
-    "BTS per Spotify",
-    "SWIMSIDE",
-    "Elvis Duran Show",
-    "Jung Kook per Vogue Japan",
-    "BTS per Rolling Stone",
-    "BTS per Hot Ones"
-  ],
-
+  // ----- American Hustle Life -----
   "american-hustle-life": [
     "American Hustle Life"
   ],
 
-  "suchwita": [
-    "Suchwita"
-  ],
-
-  "sowoozoo": [
-    "SOWOOZOO"
-  ],
-
-  "rise-of-bangtan": [
-    "The Rise of Bangtan"
-  ],
-
-  "live": [
-    "Live"
-  ],
-
+  // ----- Cover, demo e non ufficiali -----
   "cover-demo": [
     "Cover, demo e non ufficiali"
   ],
 
-  "no-sub": [
-    "No Sub"
+  // ----- Season's Greetings -----
+  "seasons-greetings": [
+    "Season's Greetings 2015",
+    "Season's Greetings 2016"
   ],
 
+  // ----- Run BTS -----
+  "run-bts": [
+    "Run BTS",
+    "Run BTS 2.0",
+    "Run Seokjin"
+  ],
+
+  // ----- Log -----
   "log": [
     "Log"
   ],
 
+  // ----- Arirang -----
+  "arirang": [
+    "Arirang: The Comeback Live",
+    "Arirang Studio Notes"
+  ],
+
+  // ----- Docuserie -----
+  "docuserie": [
+    "BTS Monuments: Beyond the Star",
+    "Hope on the Street",
+    "BTS: Burn the Stage",
+    "Are You Sure?!",
+    "Bring the Soul",
+    "I Am Still",
+    "Break the Silence"
+  ],
+
+  // ----- The Rise of Bangtan -----
+  "rise-of-bangtan": [
+    "The Rise of Bangtan"
+  ],
+
+  // ----- Documentari -----
+  "documentari": [
+    "J-Hope in the Box",
+    "SUGA: Road to D-Day",
+    "Jimin's Production Diary",
+    "Burn the Stage: The Movie",
+    "D-Day: The Original",
+    "Break the Silence: The Movie",
+    "Right People, Wrong Place",
+    "BTS: The Return"
+  ],
+
+  // ----- Special -----
+  "special": [
+    "Jimin's Production Diary",
+    "MBTI Lab",
+    "Jung Kook Live at TSX, Times Square",
+    "Jimin Face Live",
+    "RM Tiny Desk Concert",
+    "Lights / Boy With Luv - DVD Limited Edition B",
+    "Picnic",
+    "Golden Closet Film",
+    "BTS 7 Moments",
+    "My Log in the USA: LA",
+    "Jin Echo Comeback Live",
+    "Dingo Story",
+    "BTS Now"
+  ],
+
+  // ----- Concerti -----
+  "concerti": [
+    "Permission to Dance on Stage LA",
+    "BTS: Yet to Come in Cinemas",
+    "D-Day Movie Night con SUGA Agust D",
+    "BTS Home Party 2017",
+    "Golden Live on Stage",
+    "SUGA Agust D D-Day Tour in Giappone",
+    "Message from Jin (13 giugno 2024)",
+    "RM Live in Seoul",
+    "BTS Halloween Party",
+    "Jin Happy Special Stage",
+    "Yet to Come in Busan Live",
+    "BTS Festa 2016 Day Party",
+    "Run Seokjin Ep. Tour Encore - Day 1",
+    "Run Seokjin Ep. Tour Encore - Day 2",
+    "Run Seokjin Ep. Tour Encore - VOD"
+  ],
+
+  // ----- Love Yourself -----
+  "love-yourself": [
+    "Love Yourself: Speak Yourself - The Final World Tour"
+  ],
+
+  // ----- Japan Fan Club -----
+  "japan-fan-club": [
+    "Snack Time Season 1",
+    "BTS Land Stagione 1"
+  ],
+
+  // ----- Kian's B&B -----
+  "kians-bnb": [
+    "Kian's B&B"
+  ],
+
+  // ----- SOWOOZOO -----
+  "sowoozoo": [
+    "SOWOOZOO"
+  ],
+
+  // ----- Jinny's Kitchen -----
+  "jinnys-kitchen": [
+    "Jinny's Kitchen",
+    "Jinny's Kitchen Team Building"
+  ],
+
+  // ----- Jinny's Kitchen > Altro -----
+  "jinnys-altro": [
+    "Interviste - Jinny's Kitchen",
+    "Dietro le quinte - Jinny's Kitchen",
+    "Bangtan Bomb - Jinny's Kitchen"
+  ],
+
+  // ----- Season Package -----
+  "season-package": [
+    "Summer Package 2015",
+    "Summer Package 2016",
+    "Summer Package 2017",
+    "Summer Package 2018",
+    "Summer Package 2019",
+    "Winter Package 2020",
+    "Winter Package 2021"
+  ],
+
+  // ----- In the Soop -----
+  "in-the-soop": [
+    "In the Soop 1",
+    "In the Soop 2",
+    "In the Soop: Friendcation"
+  ],
+
+  // ----- Permission to Dance -----
+  "permission-to-dance": [
+    "Permission to Dance on Stage in the USA DVD"
+  ],
+
+  // ----- Suchwita -----
+  "suchwita": [
+    "Suchwita"
+  ]
+};
+
+
+// ############################################################
+//   CONTENUTI K-POP: i titoli dentro ogni artista
+// ############################################################
+const VIDEO_KPOP = {
+  // ----- &TEAM -----
   "and-team": [
     "I-LAND"
   ],
 
+  // ----- aespa -----
   "aespa": [
     "Agents of Mystery S1"
   ],
 
+  // ----- ASTRO -----
   "astro": [
     "Stargazer: Astroscope",
     "Memory of The Moon"
   ],
 
+  // ----- ATEEZ -----
+  "ateez": [
+    "ATEEZ X WONDERWALL"
+  ],
+
+  // ----- BLACKPINK -----
   "blackpink": [
     "Light Up The Sky",
     "Blackpink: The Movie",
@@ -807,20 +838,24 @@ const VIDEO = {
     "Boyfriend on Demand"
   ],
 
+  // ----- BTOB -----
   "btob": [
     "BtoB Time: Be Together The Movie"
   ],
 
+  // ----- ENHYPEN -----
   "enhypen": [
     "I-LAND"
   ],
 
+  // ----- EXO -----
   "exo": [
     "Dokgo Rewind",
     "New World",
     "The Manipulated"
   ],
 
+  // ----- IU -----
   "iu": [
     "IU's Palette Ep14",
     "IU's Palette Ep19",
@@ -829,19 +864,23 @@ const VIDEO = {
     "IUTV - Dream Behind"
   ],
 
+  // ----- Lucas -----
   "lucas": [
     "Documentary"
   ],
 
+  // ----- MAMAMOO -----
   "mamamoo": [
     "MyCon - Movie"
   ],
 
+  // ----- NCT -----
   "nct": [
     "NCT127: The Lost Boys",
     "NCT DREAM The Movie"
   ],
 
+  // ----- SEVENTEEN -----
   "seventeen": [
     "SVT In The Soop S1",
     "SVT In The Soop S2",
@@ -851,16 +890,19 @@ const VIDEO = {
     "Power Of Love: The Movie"
   ],
 
-  "starlight-boys": [
+  // ----- POLARIX -----
+  "polarix": [
     "Starlight Boys"
   ],
 
+  // ----- Stray Kids -----
   "stray-kids": [
     "ONLINE UNVEIL GO生",
     "I-DAYS IN MILAN",
     "The DominATE Experience Film"
   ],
 
+  // ----- TXT -----
   "txt": [
     "Our Lost Summer",
     "Apartment404 [Ep4]",
@@ -868,10 +910,13 @@ const VIDEO = {
     "Yeonjun's Make It Happen"
   ],
 
+  // ----- WayV -----
   "wayv": [
     "The Silence of Idol"
   ]
 };
+
+const VIDEO = { ...VIDEO_BTS, ...VIDEO_KPOP };
 
 
 // ---------- Pulsanti BTS che aprono subito la scheda ----------
@@ -887,672 +932,165 @@ const SOTTO = {
 };
 
 
-// ============================================================
-// LE SCHEDE: qui scrivi descrizione e dove trovare ogni contenuto
-// Esempio:  descrizione: "Testo qui",
-//           dove: [["Telegram", "https://..."], ["YouTube", "https://..."]]
-// ============================================================
-const SCHEDE = {
-  "ATEEZ X WONDERWALL": {
-    foto: "ateez-x-wonderwall.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Run BTS": {
-    foto: "run-bts.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "I-LAND": {
-    foto: "i-land.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Agents of Mystery S1": {
-    foto: "agents-of-mystery-s1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Stargazer: Astroscope": {
-    foto: "stargazer-astroscope.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Memory of The Moon": {
-    foto: "memory-of-the-moon.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Light Up The Sky": {
-    foto: "light-up-the-sky.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Blackpink: The Movie": {
-    foto: "blackpink-the-movie.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Apartment404": {
-    foto: "apartment404.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Boyfriend on Demand": {
-    foto: "boyfriend-on-demand.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BtoB Time: Be Together The Movie": {
-    foto: "btob-time-be-together-the-movie.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Dokgo Rewind": {
-    foto: "dokgo-rewind.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "New World": {
-    foto: "new-world.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "The Manipulated": {
-    foto: "the-manipulated.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "IU's Palette Ep14": {
-    foto: "ius-palette-ep14.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "IU's Palette Ep19": {
-    foto: "ius-palette-ep19.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "IU's Palette Ep24": {
-    foto: "ius-palette-ep24.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Dream (2023)": {
-    foto: "dream-2023.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "IUTV - Dream Behind": {
-    foto: "iutv-dream-behind.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Documentary": {
-    foto: "documentary.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "MyCon - Movie": {
-    foto: "mycon-movie.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "NCT127: The Lost Boys": {
-    foto: "nct127-the-lost-boys.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "NCT DREAM The Movie": {
-    foto: "nct-dream-the-movie.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "SVT In The Soop S1": {
-    foto: "svt-in-the-soop-s1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "SVT In The Soop S2": {
-    foto: "svt-in-the-soop-s2.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Magic Hour SVT": {
-    foto: "magic-hour-svt.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Nana Tour [Full ver]": {
-    foto: "nana-tour-full-ver.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Tour Follow Again": {
-    foto: "tour-follow-again.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Power Of Love: The Movie": {
-    foto: "power-of-love-the-movie.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Starlight Boys": {
-    foto: "starlight-boys.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "ONLINE UNVEIL GO生": {
-    foto: "online-unveil-go.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "I-DAYS IN MILAN": {
-    foto: "i-days-in-milan.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "The DominATE Experience Film": {
-    foto: "the-dominate-experience-film.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Our Lost Summer": {
-    foto: "our-lost-summer.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Apartment404 [Ep4]": {
-    foto: "apartment404-ep4.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Apartment404 [Ep8]": {
-    foto: "apartment404-ep8.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Yeonjun's Make It Happen": {
-    foto: "yeonjuns-make-it-happen.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "The Silence of Idol": {
-    foto: "the-silence-of-idol.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Bon Voyage 1": {
-    foto: "bon-voyage-1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Bon Voyage 2": {
-    foto: "bon-voyage-2.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Bon Voyage 3": {
-    foto: "bon-voyage-3.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Bon Voyage 4": {
-    foto: "bon-voyage-4.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "In the Soop 1": {
-    foto: "in-the-soop-1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "In the Soop 2": {
-    foto: "in-the-soop-2.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "In the Soop: Friendcation": {
-    foto: "in-the-soop-friendcation.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Permission to Dance on Stage in the USA DVD": {
-    foto: "permission-to-dance-on-stage-in-the-usa-dvd.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Summer Package 2015": {
-    foto: "summer-package-2015.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Summer Package 2016": {
-    foto: "summer-package-2016.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Summer Package 2017": {
-    foto: "summer-package-2017.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Summer Package 2018": {
-    foto: "summer-package-2018.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Summer Package 2019": {
-    foto: "summer-package-2019.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Winter Package 2020": {
-    foto: "winter-package-2020.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Winter Package 2021": {
-    foto: "winter-package-2021.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jinny's Kitchen": {
-    foto: "jinnys-kitchen.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jinny's Kitchen Team Building": {
-    foto: "jinnys-kitchen-team-building.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Interviste - Jinny's Kitchen": {
-    foto: "interviste-jinnys-kitchen.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Dietro le quinte - Jinny's Kitchen": {
-    foto: "dietro-le-quinte-jinnys-kitchen.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Bangtan Bomb - Jinny's Kitchen": {
-    foto: "bangtan-bomb-jinnys-kitchen.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Kian's B&B": {
-    foto: "kians-band-b.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Snack Time Season 1": {
-    foto: "snack-time-season-1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS Land Stagione 1": {
-    foto: "bts-land-stagione-1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Love Yourself: Speak Yourself - The Final World Tour": {
-    foto: "love-yourself-speak-yourself-the-final-world-tour.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Permission to Dance on Stage LA": {
-    foto: "permission-to-dance-on-stage-la.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS: Yet to Come in Cinemas": {
-    foto: "bts-yet-to-come-in-cinemas.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "D-Day Movie Night con SUGA Agust D": {
-    foto: "d-day-movie-night-con-suga-agust-d.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS Home Party 2017": {
-    foto: "bts-home-party-2017.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Golden Live on Stage": {
-    foto: "golden-live-on-stage.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "SUGA Agust D D-Day Tour in Giappone": {
-    foto: "suga-agust-d-d-day-tour-in-giappone.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Message from Jin (13 giugno 2024)": {
-    foto: "message-from-jin-13-giugno-2024.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "RM Live in Seoul": {
-    foto: "rm-live-in-seoul.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS Halloween Party": {
-    foto: "bts-halloween-party.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jin Happy Special Stage": {
-    foto: "jin-happy-special-stage.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Yet to Come in Busan Live": {
-    foto: "yet-to-come-in-busan-live.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS Festa 2016 Day Party": {
-    foto: "bts-festa-2016-day-party.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Run Seokjin Ep. Tour Encore - Day 1": {
-    foto: "run-seokjin-ep-tour-encore-day-1.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Run Seokjin Ep. Tour Encore - Day 2": {
-    foto: "run-seokjin-ep-tour-encore-day-2.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Run Seokjin Ep. Tour Encore - VOD": {
-    foto: "run-seokjin-ep-tour-encore-vod.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jimin's Production Diary": {
-    foto: "jimins-production-diary.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "MBTI Lab": {
-    foto: "mbti-lab.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jung Kook Live at TSX, Times Square": {
-    foto: "jung-kook-live-at-tsx-times-square.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jimin Face Live": {
-    foto: "jimin-face-live.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "RM Tiny Desk Concert": {
-    foto: "rm-tiny-desk-concert.jpeg",
-    descrizione: "",
-    dove: []
-  },
+// ############################################################
+//   SCHEDE BTS: descrizione e dove trovare i contenuti
+//   Esempio:  dove: [["Telegram", "https://..."]]
+// ############################################################
+const SCHEDE_BTS = {
 
-  "Lights / Boy With Luv - DVD Limited Edition B": {
-    foto: "lights-boy-with-luv-dvd-limited-edition-b.jpeg",
+  // ==================== Memories ====================
+  "Memories 2014": {
+    foto: "memories-2014.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Picnic": {
-    foto: "picnic.jpeg",
+  "Memories 2015": {
+    foto: "memories-2015.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Golden Closet Film": {
-    foto: "golden-closet-film.jpeg",
-    descrizione: "",
-    dove: []
-  },
 
-  "BTS 7 Moments": {
-    foto: "bts-7-moments.jpeg",
+  // ==================== No Sub ====================
+  "No Sub": {
+    foto: "no-sub.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "My Log in the USA: LA": {
-    foto: "my-log-in-the-usa-la.jpeg",
-    descrizione: "",
-    dove: []
-  },
 
-  "Jin Echo Comeback Live": {
-    foto: "jin-echo-comeback-live.jpeg",
+  // ==================== Interviste ====================
+  "BTS and Hitman Bang": {
+    foto: "bts-and-hitman-bang.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Dingo Story": {
-    foto: "dingo-story.jpeg",
+  "Michela Murgia e Chiara Valerio": {
+    foto: "michela-murgia-e-chiara-valerio.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "BTS Now": {
-    foto: "bts-now.jpeg",
+  "BTS Puppy Interview": {
+    foto: "bts-puppy-interview.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "J-Hope in the Box": {
-    foto: "j-hope-in-the-box.jpeg",
+  "Intervista Celine": {
+    foto: "intervista-celine.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "SUGA: Road to D-Day": {
-    foto: "suga-road-to-d-day.jpeg",
+  "Your Soul Goes On": {
+    foto: "your-soul-goes-on.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Burn the Stage: The Movie": {
-    foto: "burn-the-stage-the-movie.jpeg",
+  "Apple Music": {
+    foto: "apple-music.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "D-Day: The Original": {
-    foto: "d-day-the-original.jpeg",
+  "The Tonight Show di Jimmy Fallon": {
+    foto: "the-tonight-show-di-jimmy-fallon.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Break the Silence: The Movie": {
-    foto: "break-the-silence-the-movie.jpeg",
+  "Let's BTS": {
+    foto: "lets-bts.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Right People, Wrong Place": {
-    foto: "right-people-wrong-place.jpeg",
+  "Best Friend Lee Yoon": {
+    foto: "best-friend-lee-yoon.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "BTS: The Return": {
-    foto: "bts-the-return.jpeg",
+  "KBS News 9": {
+    foto: "kbs-news-9.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "BTS Monuments: Beyond the Star": {
-    foto: "bts-monuments-beyond-the-star.jpeg",
+  "You Quiz on the Block": {
+    foto: "you-quiz-on-the-block.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Hope on the Street": {
-    foto: "hope-on-the-street.jpeg",
+  "MMM - Mini & Moni Music": {
+    foto: "mmm-mini-and-moni-music.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "BTS: Burn the Stage": {
-    foto: "bts-burn-the-stage.jpeg",
+  "Leemujin Service": {
+    foto: "leemujin-service.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Are You Sure?!": {
-    foto: "are-you-sure.jpeg",
+  "GQ": {
+    foto: "gq.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Bring the Soul": {
-    foto: "bring-the-soul.jpeg",
+  "BTS per Spotify": {
+    foto: "bts-per-spotify.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "I Am Still": {
-    foto: "i-am-still.jpeg",
+  "SWIMSIDE": {
+    foto: "swimside.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Break the Silence": {
-    foto: "break-the-silence.jpeg",
+  "Elvis Duran Show": {
+    foto: "elvis-duran-show.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Arirang: The Comeback Live": {
-    foto: "arirang-the-comeback-live.jpeg",
+  "Jung Kook per Vogue Japan": {
+    foto: "jung-kook-per-vogue-japan.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Arirang Studio Notes": {
-    foto: "arirang-studio-notes.jpeg",
+  "BTS per Rolling Stone": {
+    foto: "bts-per-rolling-stone.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Run BTS 2.0": {
-    foto: "run-bts-2-0.jpeg",
+  "BTS per Hot Ones": {
+    foto: "bts-per-hot-ones.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Run Seokjin": {
-    foto: "run-seokjin.jpeg",
-    descrizione: "",
-    dove: []
-  },
 
-  "Season's Greetings 2015": {
-    foto: "seasons-greetings-2015.jpeg",
+  // ==================== Live ====================
+  "Live": {
+    foto: "live.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Season's Greetings 2016": {
-    foto: "seasons-greetings-2016.jpeg",
-    descrizione: "",
-    dove: []
-  },
 
+  // ==================== Variety ====================
   "Jin's Traditional Alcohol Journey": {
     foto: "jins-traditional-alcohol-journey.jpeg",
     descrizione: "",
@@ -1685,186 +1223,786 @@ const SCHEDE = {
     dove: []
   },
 
-  "Memories 2014": {
-    foto: "memories-2014.jpeg",
+
+  // ==================== Bon Voyage ====================
+  "Bon Voyage 1": {
+    foto: "bon-voyage-1.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Memories 2015": {
-    foto: "memories-2015.jpeg",
+  "Bon Voyage 2": {
+    foto: "bon-voyage-2.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "BTS and Hitman Bang": {
-    foto: "bts-and-hitman-bang.jpeg",
+  "Bon Voyage 3": {
+    foto: "bon-voyage-3.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Michela Murgia e Chiara Valerio": {
-    foto: "michela-murgia-e-chiara-valerio.jpeg",
+  "Bon Voyage 4": {
+    foto: "bon-voyage-4.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "BTS Puppy Interview": {
-    foto: "bts-puppy-interview.jpeg",
-    descrizione: "",
-    dove: []
-  },
 
-  "Intervista Celine": {
-    foto: "intervista-celine.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Your Soul Goes On": {
-    foto: "your-soul-goes-on.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Apple Music": {
-    foto: "apple-music.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "The Tonight Show di Jimmy Fallon": {
-    foto: "the-tonight-show-di-jimmy-fallon.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Let's BTS": {
-    foto: "lets-bts.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Best Friend Lee Yoon": {
-    foto: "best-friend-lee-yoon.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "KBS News 9": {
-    foto: "kbs-news-9.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "You Quiz on the Block": {
-    foto: "you-quiz-on-the-block.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "MMM - Mini & Moni Music": {
-    foto: "mmm-mini-and-moni-music.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Leemujin Service": {
-    foto: "leemujin-service.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "GQ": {
-    foto: "gq.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS per Spotify": {
-    foto: "bts-per-spotify.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "SWIMSIDE": {
-    foto: "swimside.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Elvis Duran Show": {
-    foto: "elvis-duran-show.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Jung Kook per Vogue Japan": {
-    foto: "jung-kook-per-vogue-japan.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS per Rolling Stone": {
-    foto: "bts-per-rolling-stone.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "BTS per Hot Ones": {
-    foto: "bts-per-hot-ones.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
+  // ==================== American Hustle Life ====================
   "American Hustle Life": {
     foto: "american-hustle-life.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "Suchwita": {
-    foto: "suchwita.jpeg",
-    descrizione: "",
-    dove: []
-  },
 
-  "SOWOOZOO": {
-    foto: "sowoozoo.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "The Rise of Bangtan": {
-    foto: "rise-of-bangtan.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
-  "Live": {
-    foto: "live.jpeg",
-    descrizione: "",
-    dove: []
-  },
-
+  // ==================== Cover, demo e non ufficiali ====================
   "Cover, demo e non ufficiali": {
     foto: "cover-demo-e-non-ufficiali.jpeg",
     descrizione: "",
     dove: []
   },
 
-  "No Sub": {
-    foto: "no-sub.jpeg",
+
+  // ==================== Season's Greetings ====================
+  "Season's Greetings 2015": {
+    foto: "seasons-greetings-2015.jpeg",
     descrizione: "",
     dove: []
   },
 
+  "Season's Greetings 2016": {
+    foto: "seasons-greetings-2016.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Run BTS ====================
+  "Run BTS": {
+    foto: "run-bts.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Run BTS 2.0": {
+    foto: "run-bts-2-0.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Run Seokjin": {
+    foto: "run-seokjin.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Log ====================
   "Log": {
     foto: "log.jpeg",
     descrizione: "",
     dove: []
+  },
+
+
+  // ==================== Arirang ====================
+  "Arirang: The Comeback Live": {
+    foto: "arirang-the-comeback-live.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Arirang Studio Notes": {
+    foto: "arirang-studio-notes.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Docuserie ====================
+  "BTS Monuments: Beyond the Star": {
+    foto: "bts-monuments-beyond-the-star.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Hope on the Street": {
+    foto: "hope-on-the-street.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS: Burn the Stage": {
+    foto: "bts-burn-the-stage.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Are You Sure?!": {
+    foto: "are-you-sure.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Bring the Soul": {
+    foto: "bring-the-soul.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "I Am Still": {
+    foto: "i-am-still.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Break the Silence": {
+    foto: "break-the-silence.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== The Rise of Bangtan ====================
+  "The Rise of Bangtan": {
+    foto: "rise-of-bangtan.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Documentari ====================
+  "J-Hope in the Box": {
+    foto: "j-hope-in-the-box.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "SUGA: Road to D-Day": {
+    foto: "suga-road-to-d-day.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Jimin's Production Diary": {
+    foto: "jimins-production-diary.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Burn the Stage: The Movie": {
+    foto: "burn-the-stage-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "D-Day: The Original": {
+    foto: "d-day-the-original.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Break the Silence: The Movie": {
+    foto: "break-the-silence-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Right People, Wrong Place": {
+    foto: "right-people-wrong-place.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS: The Return": {
+    foto: "bts-the-return.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Special ====================
+  "MBTI Lab": {
+    foto: "mbti-lab.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Jung Kook Live at TSX, Times Square": {
+    foto: "jung-kook-live-at-tsx-times-square.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Jimin Face Live": {
+    foto: "jimin-face-live.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "RM Tiny Desk Concert": {
+    foto: "rm-tiny-desk-concert.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Lights / Boy With Luv - DVD Limited Edition B": {
+    foto: "lights-boy-with-luv-dvd-limited-edition-b.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Picnic": {
+    foto: "picnic.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Golden Closet Film": {
+    foto: "golden-closet-film.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS 7 Moments": {
+    foto: "bts-7-moments.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "My Log in the USA: LA": {
+    foto: "my-log-in-the-usa-la.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Jin Echo Comeback Live": {
+    foto: "jin-echo-comeback-live.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Dingo Story": {
+    foto: "dingo-story.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS Now": {
+    foto: "bts-now.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Concerti ====================
+  "Permission to Dance on Stage LA": {
+    foto: "permission-to-dance-on-stage-la.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS: Yet to Come in Cinemas": {
+    foto: "bts-yet-to-come-in-cinemas.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "D-Day Movie Night con SUGA Agust D": {
+    foto: "d-day-movie-night-con-suga-agust-d.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS Home Party 2017": {
+    foto: "bts-home-party-2017.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Golden Live on Stage": {
+    foto: "golden-live-on-stage.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "SUGA Agust D D-Day Tour in Giappone": {
+    foto: "suga-agust-d-d-day-tour-in-giappone.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Message from Jin (13 giugno 2024)": {
+    foto: "message-from-jin-13-giugno-2024.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "RM Live in Seoul": {
+    foto: "rm-live-in-seoul.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS Halloween Party": {
+    foto: "bts-halloween-party.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Jin Happy Special Stage": {
+    foto: "jin-happy-special-stage.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Yet to Come in Busan Live": {
+    foto: "yet-to-come-in-busan-live.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS Festa 2016 Day Party": {
+    foto: "bts-festa-2016-day-party.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Run Seokjin Ep. Tour Encore - Day 1": {
+    foto: "run-seokjin-ep-tour-encore-day-1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Run Seokjin Ep. Tour Encore - Day 2": {
+    foto: "run-seokjin-ep-tour-encore-day-2.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Run Seokjin Ep. Tour Encore - VOD": {
+    foto: "run-seokjin-ep-tour-encore-vod.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Love Yourself ====================
+  "Love Yourself: Speak Yourself - The Final World Tour": {
+    foto: "love-yourself-speak-yourself-the-final-world-tour.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Japan Fan Club ====================
+  "Snack Time Season 1": {
+    foto: "snack-time-season-1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "BTS Land Stagione 1": {
+    foto: "bts-land-stagione-1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Kian's B&B ====================
+  "Kian's B&B": {
+    foto: "kians-band-b.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== SOWOOZOO ====================
+  "SOWOOZOO": {
+    foto: "sowoozoo.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Jinny's Kitchen ====================
+  "Jinny's Kitchen": {
+    foto: "jinnys-kitchen.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Jinny's Kitchen Team Building": {
+    foto: "jinnys-kitchen-team-building.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Jinny's Kitchen > Altro ====================
+  "Interviste - Jinny's Kitchen": {
+    foto: "interviste-jinnys-kitchen.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Dietro le quinte - Jinny's Kitchen": {
+    foto: "dietro-le-quinte-jinnys-kitchen.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Bangtan Bomb - Jinny's Kitchen": {
+    foto: "bangtan-bomb-jinnys-kitchen.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Season Package ====================
+  "Summer Package 2015": {
+    foto: "summer-package-2015.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Summer Package 2016": {
+    foto: "summer-package-2016.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Summer Package 2017": {
+    foto: "summer-package-2017.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Summer Package 2018": {
+    foto: "summer-package-2018.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Summer Package 2019": {
+    foto: "summer-package-2019.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Winter Package 2020": {
+    foto: "winter-package-2020.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Winter Package 2021": {
+    foto: "winter-package-2021.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== In the Soop ====================
+  "In the Soop 1": {
+    foto: "in-the-soop-1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "In the Soop 2": {
+    foto: "in-the-soop-2.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "In the Soop: Friendcation": {
+    foto: "in-the-soop-friendcation.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Permission to Dance ====================
+  "Permission to Dance on Stage in the USA DVD": {
+    foto: "permission-to-dance-on-stage-in-the-usa-dvd.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Suchwita ====================
+  "Suchwita": {
+    foto: "suchwita.jpeg",
+    descrizione: "",
+    dove: []
   }
 };
+
+
+// ############################################################
+//   SCHEDE K-POP
+// ############################################################
+const SCHEDE_KPOP = {
+
+  // ==================== &TEAM ====================
+  "I-LAND": {
+    foto: "i-land.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== aespa ====================
+  "Agents of Mystery S1": {
+    foto: "agents-of-mystery-s1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== ASTRO ====================
+  "Stargazer: Astroscope": {
+    foto: "stargazer-astroscope.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Memory of The Moon": {
+    foto: "memory-of-the-moon.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== ATEEZ ====================
+  "ATEEZ X WONDERWALL": {
+    foto: "ateez-x-wonderwall.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== BLACKPINK ====================
+  "Light Up The Sky": {
+    foto: "light-up-the-sky.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Blackpink: The Movie": {
+    foto: "blackpink-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Apartment404": {
+    foto: "apartment404.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Boyfriend on Demand": {
+    foto: "boyfriend-on-demand.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== BTOB ====================
+  "BtoB Time: Be Together The Movie": {
+    foto: "btob-time-be-together-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== EXO ====================
+  "Dokgo Rewind": {
+    foto: "dokgo-rewind.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "New World": {
+    foto: "new-world.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "The Manipulated": {
+    foto: "the-manipulated.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== IU ====================
+  "IU's Palette Ep14": {
+    foto: "ius-palette-ep14.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IU's Palette Ep19": {
+    foto: "ius-palette-ep19.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IU's Palette Ep24": {
+    foto: "ius-palette-ep24.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Dream (2023)": {
+    foto: "dream-2023.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "IUTV - Dream Behind": {
+    foto: "iutv-dream-behind.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Lucas ====================
+  "Documentary": {
+    foto: "documentary.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== MAMAMOO ====================
+  "MyCon - Movie": {
+    foto: "mycon-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== NCT ====================
+  "NCT127: The Lost Boys": {
+    foto: "nct127-the-lost-boys.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "NCT DREAM The Movie": {
+    foto: "nct-dream-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== SEVENTEEN ====================
+  "SVT In The Soop S1": {
+    foto: "svt-in-the-soop-s1.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "SVT In The Soop S2": {
+    foto: "svt-in-the-soop-s2.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Magic Hour SVT": {
+    foto: "magic-hour-svt.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Nana Tour [Full ver]": {
+    foto: "nana-tour-full-ver.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Tour Follow Again": {
+    foto: "tour-follow-again.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Power Of Love: The Movie": {
+    foto: "power-of-love-the-movie.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== POLARIX ====================
+  "Starlight Boys": {
+    foto: "starlight-boys.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== Stray Kids ====================
+  "ONLINE UNVEIL GO生": {
+    foto: "online-unveil-go.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "I-DAYS IN MILAN": {
+    foto: "i-days-in-milan.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "The DominATE Experience Film": {
+    foto: "the-dominate-experience-film.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== TXT ====================
+  "Our Lost Summer": {
+    foto: "our-lost-summer.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Apartment404 [Ep4]": {
+    foto: "apartment404-ep4.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Apartment404 [Ep8]": {
+    foto: "apartment404-ep8.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+  "Yeonjun's Make It Happen": {
+    foto: "yeonjuns-make-it-happen.jpeg",
+    descrizione: "",
+    dove: []
+  },
+
+
+  // ==================== WayV ====================
+  "The Silence of Idol": {
+    foto: "the-silence-of-idol.jpeg",
+    descrizione: "",
+    dove: []
+  }
+};
+
+const SCHEDE = { ...SCHEDE_BTS, ...SCHEDE_KPOP };
 
 
 
@@ -2004,18 +2142,8 @@ function paginaFaq() {
   return back() + "<h1>FAQ</h1>"
     + elencoDomande(FAQ)
     + "<h2>Contenuti e traduzioni</h2>"
-    + elencoDomande(FAQ_CONTENUTI)
-    + `<p><a class="pulsante" href="#tutorial">Tutorial</a></p>`;
+    + elencoDomande(FAQ_CONTENUTI);
 }
-
-function paginaTutorial() {
-  return back("faq", "FAQ") + "<h1>Tutorial</h1>"
-    + TUTORIAL.map(([t, testo, foto]) =>
-        `<section class="passo"><h2>${t}</h2><p>${testo}</p>`
-        + `<img src="${foto}" alt="${t}" onerror="this.remove()"></section>`
-      ).join("");
-}
-
 
 // ---------- Cerca nel sito ----------
 // toglie maiuscole e accenti, per trovare più facilmente
@@ -2026,7 +2154,6 @@ function elenco() {
   const voci = [
     ["Chi siamo", "#chi-siamo"],
     ["FAQ", "#faq"],
-    ["Tutorial", "#tutorial"],
     ...[...FAQ, ...FAQ_CONTENUTI].map(([d]) => [d, "#faq"]),
     ["Contenuti BTS", "#bts"],
     ["Contenuti artisti K-pop", "#kpop"],
@@ -2091,9 +2218,6 @@ function show() {
 
   } else if (h === "faq") {
     out = paginaFaq();
-
-  } else if (h === "tutorial") {
-    out = paginaTutorial();
 
   } else if (h === "dove-trovarci") {
     out = back() + "<h1>Dove trovarci</h1>"
