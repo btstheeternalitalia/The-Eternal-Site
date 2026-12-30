@@ -167,7 +167,7 @@
   /* ---------- Chi siamo ---------- */
   .testo {
     max-width: 680px;
-    margin: 0 auto;
+    margin: 0 auto 24px;
     text-align: justify;
     hyphens: auto;
   }
@@ -297,6 +297,8 @@
   }
 
   .faq summary { cursor: pointer; font-weight: 700; }
+  .faq ul { margin: 8px 0 0; padding-left: 20px; }
+  .faq li { margin-bottom: 6px; }
 
 
   /* ---------- SFONDI ---------- */
@@ -478,10 +480,7 @@ const FAQ = [
    "Non proprio. La nostra chatroom è uno spazio dedicato a chi ha voglia di fare due chiacchiere con altre ARMY, conoscersi, scambiarsi saluti, condividere foto e video e parlare dei propri interessi. L'iscrizione è facoltativa: se ti piace l'idea di far parte anche della nostra piccola community, ti aspettiamo!"],
 
   ["Posso invitare altre amiche ARMY a entrare nei vostri canali?",
-   "Certo che sì! Più siamo, meglio è! 💜 Puoi condividere con loro il link del nostro sito oppure quello del nostro Linktree, dove troveranno tutti i collegamenti utili per conoscerci e richiedere l'accesso ai nostri canali."],
-
-  ["Come posso rimanere aggiornata sulle vostre nuove pubblicazioni?",
-   "Il modo più semplice è iscriverti al nostro Canale Rilasci e attivare le notifiche dei nostri canali: in questo modo riceverai un avviso ogni volta che pubblicheremo un nuovo contenuto e non rischierai di perderti le nostre uscite!"]
+   "Certo che sì! Più siamo, meglio è! 💜 Puoi condividere con loro il link del nostro sito oppure quello del nostro Linktree, dove troveranno tutti i collegamenti utili per conoscerci e richiedere l'accesso ai nostri canali."]
 ];
 
 // ---------- FAQ: contenuti e traduzioni ----------
@@ -509,6 +508,45 @@ const FAQ_CONTENUTI = [
 
   ["Come posso segnalarvi un eventuale errore nei sottotitoli?",
    "Anche in questo caso, puoi scriverci nella chatroom! Ti saremo grate per ogni segnalazione e provvederemo a correggere o sostituire il file appena possibile, così da offrirti sottotitoli sempre più accurati. Non temere di farci notare eventuali errori: lavorando tante ore davanti al PC può capitare che qualcosa ci sfugga. Non ci offendiamo affatto, anzi, il vostro aiuto ci permette di migliorare! 💜"]
+];
+
+// ---------- FAQ: le nostre attività e la community ----------
+const FAQ_ATTIVITA = [
+  ["Oltre a tradurre contenuti, vi occupate anche di altre attività?",
+   "Certamente! Durante le festività, in occasione dei compleanni dei membri e del BTS FESTA, organizziamo spesso iniziative e contenuti speciali sui nostri canali Telegram e sui social. Ci capita anche di collaborare con altre fanpage dedicate ai BTS. Inoltre, abbiamo dato vita a due progetti interamente ideati e gestiti da noi: un gruppo di lettura dedicato ai libri di autori coreani e The Eternal Magazine, il nostro magazine mensile gratuito!"],
+
+  ["Che cos'è The Eternal Magazine e dove posso leggerlo?",
+   "The Eternal Magazine è la nostra rivista mensile, realizzata dal team e dedicata al mondo dei BTS e alla nostra community. Ogni numero raccoglie notizie, curiosità, ricordi, rubriche e contenuti speciali. È completamente gratuito e puoi leggerlo direttamente online: potrai sfogliarlo come una vera rivista, pagina dopo pagina seguendo il link nella schermata principale del nostro sito!"],
+
+  ["Come posso entrare nel gruppo dedicato alla lettura di libri coreani?",
+   "Il nostro gruppo lettura è aperto a tutti gli appassionati di libri e lettura, non soltanto a chi segue i BTS! Se ti piacerebbe scoprire la letteratura coreana e condividere questa passione con altre persone, puoi unirti a noi tramite il link d'invito che trovi in alto sul nostro sito oppure sul nostro Linktree. Ti aspettiamo!"],
+
+  ["Dove posso seguire i vostri aggiornamenti e non perdermi le nuove pubblicazioni?",
+   "Il modo più semplice per non perderti le nuove uscite è iscriverti al nostro Canale Rilasci e attivare le notifiche dei nostri canali Telegram: in questo modo riceverai un avviso ogni volta che pubblicheremo un nuovo contenuto! Puoi seguirci anche sui social, dove cerchiamo di condividere aggiornamenti, curiosità e contenuti speciali, anche se non sempre riusciamo a essere presenti quanto vorremmo! Ci farebbe comunque molto piacere averti con noi anche su Instagram, TikTok, Facebook e X. Trovi tutti i nostri profili sul sito e sul Linktree!"],
+
+  ["La vostra community organizza eventi o attività a cui poter partecipare?",
+   "Sì! Ogni tanto organizziamo iniziative per i nostri iscritti, come giveaway in occasione delle festività e raduni, sia dedicati alla community in generale sia al nostro gruppo lettura. Quando ne abbiamo l'occasione, partecipiamo anche alle proiezioni cinematografiche dedicate ai BTS, distribuendo piccoli freebies all'ingresso delle sale nelle nostre città. Ci piace molto poter trasformare, ogni tanto, le amicizie nate online in occasioni per incontrarci anche dal vivo! 💜"]
+];
+
+// ---------- FAQ: entra a far parte del team ----------
+const FAQ_TEAM = [
+  ["Come posso entrare a far parte del vostro staff?",
+   "Entrare nel nostro team è semplicissimo! Ti basterà compilare il modulo che trovi cliccando sul pulsante CANDIDATI, presente anche nella sezione «Chi siamo?» o direttamente qui: <br><a class=\"pulsante\" target=\"_blank\" rel=\"noopener\" href=\"https://docs.google.com/forms/d/e/1FAIpQLScNfuvWv33w-eHUmvYwjhu3joJ99fdSmmQ1B2TihxL_8y796Q/viewform\">Candidati</a><br>Una delle due fondatrici ti contatterà privatamente su Telegram, utilizzando il nickname che avrai indicato nella candidatura, per accompagnarti nei primi passi e insegnarti le basi dell'attività scelta. Dopo aver completato con successo uno o due file di prova, entrerai ufficialmente nel nostro gruppo staff!"],
+
+  ["Devo conoscere bene il coreano o l'inglese per collaborare con voi?",
+   "Non necessariamente! Dipende dal ruolo che vorresti ricoprire. Le traduttrici si occupano della traduzione dall'inglese o dal coreano all'italiano, mentre le editor lavorano sui file già tradotti. Anche per diventare sub creator non è indispensabile conoscere le lingue straniere: il compito consiste nel ricreare i sottotitoli presenti nel video, generalmente in inglese o spagnolo, rispettandone i tempi. Cerchiamo inoltre persone che ci aiutino nella gestione dei social, un'attività per la quale non è richiesta alcuna conoscenza linguistica. In ogni caso, non sarai mai lasciata sola davanti a una difficoltà: nel team abbiamo persone con competenze diverse e siamo sempre pronte ad aiutarci a vicenda!"],
+
+  ["Posso entrare nello staff anche senza esperienza?",
+   "Assolutamente sì! Non è necessario aver già lavorato nel mondo dei sottotitoli o della traduzione: ti insegneremo noi tutto ciò che serve. Abbiamo preparato guide e tutorial, sia in formato video che PDF, pensati proprio per accompagnare i nuovi membri passo dopo passo. Ti basteranno un po' di costanza, curiosità e voglia di imparare!"],
+
+  ["Serve un dispositivo particolare per collaborare con voi?",
+   "Sì, per collaborare con noi è necessario avere un computer. I programmi che utilizziamo per tradurre, creare e modificare i sottotitoli sono disponibili per PC, preferibilmente con sistema operativo Windows: alcuni strumenti potrebbero non essere compatibili con Mac. Smartphone e tablet, invece, non sono adatti a questo tipo di attività, anche perché lavorare a lungo su uno schermo così piccolo sarebbe piuttosto scomodo!"],
+
+  ["Quali attività potrei svolgere all'interno del fansub?",
+   "All'interno del nostro team ci sono diversi ruoli, quindi potrai scegliere quello più adatto alle tue capacità e ai tuoi interessi:<ul><li><b>Traduttrice:</b> traduce i contenuti dall'inglese o dal coreano all'italiano, aiutandosi, quando necessario, con dizionari, traduttori e ricerche per comprendere al meglio espressioni e riferimenti culturali.</li><li><b>Editor:</b> si occupa dell'aspetto visivo dei sottotitoli, posizionando le scritte, scegliendo i colori e aggiungendo effetti di movimento o dissolvenza.</li><li><b>Time setter:</b> sincronizza i sottotitoli con il video, stabilendo i tempi esatti di comparsa e scomparsa di ogni battuta.</li><li><b>Sub creator:</b> ricrea da zero i sottotitoli partendo da un video che li contiene già, generalmente in inglese o spagnolo, copiando ogni battuta e inserendola con il timing corretto.</li><li><b>Social media manager:</b> si occupa della creazione dei contenuti per le nostre pagine social, realizzando Reel, post e caroselli.</li></ul>"],
+
+  ["È possibile imparare a creare e sincronizzare i sottotitoli anche partendo da zero?",
+   "Certamente! Anche se all'inizio può sembrare un'attività complicata, con un po' di pratica diventa molto più semplice di quanto immagini. La sincronizzazione, ad esempio, si esegue attraverso pochi comandi all'interno del programma che utilizziamo. Il lavoro richiede soprattutto attenzione ai dettagli e un po' di costanza, ma non preoccuparti: ti guideremo noi in ogni passaggio, fino a quando non riuscirai a lavorare in autonomia!"]
 ];
 
 // ---------- Le cartelle ----------
@@ -562,6 +600,28 @@ const KPOP = {
   "Stray Kids":       "stray-kids",
   "TXT":              "txt",
   "WayV":             "wayv"
+};
+
+
+// ---------- Descrizioni degli artisti K-pop ----------
+const DESCRIZIONI_KPOP = {
+  "and-team": "Gli &TEAM sono un gruppo maschile composto da nove membri: EJ (leader), Fuma (sub-leader), K, Nicholas, Yuma, Jo, Harua, Taki e Maki. Nato in Giappone sotto l'etichetta YX LABELS (già HYBE Labels Japan) tramite il survival show &Audition - The Howling -, il gruppo ha debuttato ufficialmente il 7 dicembre 2022 con l'EP First Howling: ME e il singolo principale Under the Skin, distinguendosi per uno stile che unisce J-pop e K-pop. Il nome simboleggia il legame (&) che unisce i nove ragazzi al resto del mondo e al loro fandom, chiamato LUNÉ (dal francese \"luna\", ma anche acronimo di Light Up New Energy, a indicare la luce che guida il gruppo).",
+  "aespa": "Le aespa sono un gruppo femminile sudcoreano composto da quattro membri: Karina (leader), Giselle, Winter e Ningning, formato dall'agenzia SM Entertainment. Hanno debuttato ufficialmente il 17 novembre 2020 con il singolo digitale Black Mamba, distinguendosi nel panorama K-pop per un concept futuristico legato al metaverso e sonorità hyperpop ed elettroniche. Il nome unisce le iniziali di Avatar X Experience alla parola inglese aspect, simboleggiando l'incontro con il proprio alter ego virtuale (æ) e l'esplorazione di un nuovo mondo digitale insieme al loro fandom, chiamato MY (che nel loro universo virtuale significa \"l'amico più prezioso\").",
+  "astro": "Gli ASTRO sono un gruppo maschile sudcoreano formato da Fantagio, oggi composto da quattro membri: JinJin (leader), MJ, Cha Eun-woo e Yoon San-ha, in seguito all'uscita di Rocky e alla scomparsa di Moonbin nel 2023. Hanno debuttato il 23 febbraio 2016 con l'EP Spring Up e il singolo principale Hide & Seek, facendosi conoscere per l'energia fresca degli esordi, evoluta poi verso sonorità pop, synth-pop e R&B. Il nome significa \"stella\" in spagnolo e riflette il legame con il fandom AROHA (acronimo di ASTRO Hearts All Fans, nonché parola maori che significa \"amore\").",
+  "ateez": "Gli ATEEZ sono una boy band sudcoreana composta da otto membri: Hongjoong (leader, chiamato Captain dal gruppo), Seonghwa, Yunho, Yeosang, San, Mingi, Wooyoung e Jongho, sotto l'etichetta KQ Entertainment. Hanno debuttato il 24 ottobre 2018 con l'EP Treasure EP.1: All to Zero e i singoli Pirate King e Treasure, diventando celebri per le performance esplosive e una discografia legata a un'ampia trama narrativa. Il loro nome sta per \"A TEEnager Z\" (tutto ciò che riguarda i giovani dalla A alla Z), mentre il fandom si chiama ATINY, dalla fusione tra ATEEZ e Destiny (destino).",
+  "blackpink": "Le BLACKPINK sono un gruppo femminile sudcoreano composto da quattro membri: Jisoo, Jennie, Rosé e Lisa (il gruppo non ha una leader ufficiale), formato da YG Entertainment. Hanno debuttato l'8 agosto 2016 con il singolo album Square One e i brani Whistle e Boombayah, diventando rapidamente un fenomeno globale della musica pop e della moda. Il nome contrappone il rosa, simbolo di grazia, al nero, che esprime il lato più grintoso e ribelle: un dualismo che si riflette anche nel nome del fandom BLINK, nato dall'unione delle lettere iniziali e finali di BLack pINK.",
+  "btob": "I BTOB (Born to Beat) sono un gruppo maschile sudcoreano composto da sei membri: Eunkwang (leader), Minhyuk, Changsub, Hyunsik, Peniel e Sungjae, dopo l'uscita dell'ex membro Jung Ilhoon nel 2020. Hanno debuttato il 21 marzo 2012 sotto Cube Entertainment con il singolo Insane (tratto dall'EP Born to Beat) e oggi gestiscono le attività di gruppo tramite la propria etichetta BTOB Company. Sono ampiamente riconosciuti nel K-pop per le straordinarie doti vocali e le ballate emotive, accompagnati dal fandom MELODY, scelto perché la \"melodia\" è ciò che completa e dà vita al ritmo (beat) del gruppo.",
+  "enhypen": "Gli ENHYPEN sono una boy band sudcoreana nata dal survival show I-LAND e gestita da Belift Lab (etichetta sotto HYBE), oggi composta da sei membri: Jungwon (leader), Jay, Jake, Sunghoon, Sunoo e Ni-ki, in seguito all'uscita di Heeseung nel 2026. Hanno debuttato il 30 novembre 2020 con l'EP Border: Day One e il singolo principale Given-Taken, distinguendosi per un concept oscuro e narrativo ispirato all'immaginario vampirico. I ragazzi puntano a connettersi e crescere insieme al fandom ENGENE, parola che richiama il \"motore\" (engine) che li spinge avanti.",
+  "exo": "Gli EXO sono una celebre boy band sudcoreana formata da SM Entertainment, oggi composta da sei membri: Suho (leader), Lay, Chanyeol, D.O., Kai e Sehun, dopo l'uscita degli ex membri Kris, Luhan e Tao (tra il 2014 e il 2015) e di Chen, Baekhyun e Xiumin (annunciata a fine 2026). Hanno debuttato ufficialmente l'8 aprile 2012 con l'EP MAMA e l'omonimo singolo principale, imponendosi tra i gruppi più influenti della terza generazione K-pop grazie a vocalità potentissime e concept fantascientifici. Il nome deriva da exoplanet (pianeta extrasolare) e richiama l'idea di stelle arrivate da un mondo sconosciuto per brillare insieme al loro fandom, EXO-L (dove la \"L\" sta per Love e rappresenta il collegamento alfabetico tra le due sub-unità originarie del gruppo, EXO-K ed EXO-M).",
+  "iu": "IU (nome d'arte di Lee Ji-eun) è una cantautrice e attrice sudcoreana tra le più amate e rispettate dell'intera industria dell'intrattenimento coreano, attiva sotto l'etichetta EDAM Entertainment. Ha debuttato il 18 settembre 2008 con l'EP Lost and Found e il singolo Lost Child, conquistando nel tempo pubblico e critica sia come solista musicale — scrivendo e producendo gran parte dei suoi brani — sia come protagonista di acclamati K-drama come Hotel del Luna e My Mister. Il suo nome d'arte nasce dall'unione di \"I\" e \"You\", a simboleggiare come lei e il pubblico diventino una cosa sola attraverso la musica insieme al fandom UAENA (parola che unisce \"You\", il coreano \"Ae\" che significa amore e \"Na\" che significa \"io\", ovvero \"Tu ami me\").",
+  "lucas": "Lucas (Wong Yuk-hei) è un cantante, rapper e modello originario di Hong Kong, noto al grande pubblico per aver debuttato nel 2018 all'interno del progetto NCT (nelle unità NCT U e WayV) e nel 2019 nel supergruppo SuperM sotto SM Entertainment. Dopo aver lasciato NCT e WayV nel maggio 2023 in seguito a una lunga pausa, ha intrapreso la carriera da solista il 1° aprile 2024 con il singolo album Renegade e l'omonimo brano principale, per poi concludere il suo contratto esclusivo con SM Entertainment nell'aprile 2026 e proseguire un percorso indipendente tra musica e moda. Il suo fandom ufficiale si chiama LUMI, scelto per rappresentare la luce che illumina e accompagna il suo nuovo percorso artistico.",
+  "mamamoo": "Le MAMAMOO sono un gruppo femminile sudcoreano composto da quattro membri: Solar (leader), Moonbyul, Wheein e Hwasa, formato dall'agenzia RBW. Hanno debuttato ufficialmente il 18 giugno 2014 con l'EP Hello e il singolo principale Mr. Ambiguous, imponendosi nel K-pop per le straordinarie armonie vocali dal vivo, le influenze jazz, retro e R&B e una forte attitudine carismatica. Il nome richiama il suono istintivo \"mama\", una delle prime parole pronunciate dai neonati, a rappresentare una musica naturale e universale condivisa con il fandom MooMoo (parola che in coreano significa anche \"ravanello\", motivo per cui il loro celebre lightstick ha proprio quella forma).",
+  "nct": "Gli NCT (Neo Culture Technology) sono un progetto musicale maschile sudcoreano lanciato da SM Entertainment nel 2016 (con il debutto della prima unità NCT U il 9 aprile 2016 tramite il singolo The 7th Sense) e strutturato in diverse sub-unità attive in più mercati, tra cui NCT 127, NCT DREAM, NCT U, WayV (oggi composta da cinque membri), NCT DoJaeJung, NCT WISH e il duo NCT JNJM. Il progetto, che ha visto nel tempo l'uscita di ex membri come Lucas, Shotaro, Sungchan, Taeil, Mark e Winwin, si distingue per uno stile sperimentale, hip-hop ed elettronico spesso definito \"neo\", riunendo artisti internazionali in formazioni fisse o a rotazione. Il fandom ufficiale si chiama NCTzen (abbreviato spesso in Czennie), un gioco di parole con \"citizen\" (cittadini) a indicare che i fan sono i veri abitanti del mondo NCT.",
+  "seventeen": "I SEVENTEEN sono una boy band sudcoreana composta da tredici membri: S.Coups (leader generale), Jeonghan, Joshua, Jun, Hoshi, Wonwoo, Woozi, The8, Mingyu, DK, Seungkwan, Vernon e Dino, formata da Pledis Entertainment (etichetta sotto HYBE). Hanno debuttato il 26 maggio 2015 con l'EP 17 Carat e il singolo principale Adore U, diventando famosi come gruppo \"auto-prodotto\", poiché i membri partecipano attivamente alla scrittura, alla composizione e alle coreografie. Il nome nasce dalla somma dei 13 membri, delle 3 unità interne (Hip-Hop, Vocal e Performance) e di 1 unico team, strettamente legato al fandom CARAT (l'unità di misura dei diamanti, poiché sono proprio i fan a far brillare il gruppo).",
+  "polarix": "I POLARIX sono una boy band progetto composta da nove membri: Shao Ziheng (leader), Lee Junhyuk, Xu Shihuan, Xin Che, Pentor, Hangyul, Zai, Yang Donghwa e Lee Daeul, nata dal survival show internazionale Starlight Boys (trasmesso su iQIYI nel 2024) e gestita da Idol Youth Entertainment. Hanno debuttato ufficialmente il 28 maggio 2025 con l'EP Freefall e il singolo principale Dreamless, distinguendosi per uno stile che unisce influenze K-pop e C-pop. Il nome del gruppo si ispira alla stella polare (Polaris), simbolo di guida e infinite possibilità, mentre il fandom si chiama LUMINIX, dalla fusione tra Luminous (luminoso) e POLARIX, a indicare che il supporto dei fan è la luce che fa risplendere il gruppo.",
+  "stray-kids": "Gli Stray Kids sono un gruppo maschile sudcoreano formato da JYP Entertainment tramite l'omonimo survival show del 2017, oggi composto da otto membri: Bang Chan (leader), Lee Know, Changbin, Hyunjin, Han, Felix, Seungmin e I.N, dopo l'uscita dell'ex membro Woojin nel 2019. Hanno debuttato ufficialmente il 25 marzo 2018 con l'EP I Am NOT e il singolo principale District 9, affermandosi a livello mondiale grazie a un sound potente e riconoscibile, curato in prima persona dal team di produzione interno 3RACHA (Bang Chan, Changbin e Han). Il nome significa \"ragazzi randagi\" e racconta la volontà di uscire dagli schemi per trovare la propria strada insieme al fandom STAY (parola che nasce rimuovendo la \"r\" da Stray, a simboleggiare che i fan sono la ragione per cui il gruppo \"resta\").",
+  "txt": "I TXT (Tomorrow X Together) sono una boy band sudcoreana formata da cinque membri: Soobin (leader), Yeonjun, Beomgyu, Taehyun e Hueningkai, sotto Big Hit Music (etichetta di HYBE). Hanno debuttato il 4 marzo 2019 con l'EP The Dream Chapter: STAR e il singolo principale CROWN, distinguendosi per la versatilità musicale — che spazia dal pop al rock alternativo fino all'R&B — e per i testi che raccontano le sfide, i sogni e la crescita dei giovani. Il nome significa \"tu ed io, diversi l'uno dall'altro, ci uniamo sotto un unico sogno per costruire un nuovo domani\" insieme al fandom MOA (acronimo di Moments of Alwaysness, che indica tutti i momenti condivisi tra il gruppo e i fan, ma anche la parola coreana moa che significa \"raccogliere\" i frammenti dei sogni per realizzarli insieme).",
+  "wayv": "I WayV (We Are Your Vision) sono una boy band cinese attiva prevalentemente nel mercato C-pop e internazionale, nata come unità cinese del progetto NCT sotto SM Entertainment e Label V, oggi composta da cinque membri: Kun (leader), Ten, Xiaojun, Hendery e Yangyang, dopo l'uscita di Lucas nel 2023 e di Winwin nel luglio 2026. Hanno debuttato ufficialmente il 17 gennaio 2019 con il singolo album digitale The Vision e il brano principale Regular (versione cinese), distinguendosi per sonorità R&B, dance-pop ed elettroniche. Il loro fandom si chiama WayZenNi (unione di WayV e NCTzen, nome che in cinese si pronuncia in modo simile a WēiZhēnNǐ, ovvero \"WayV ama davvero te\")."
 };
 
 
@@ -2142,7 +2202,11 @@ function paginaFaq() {
   return back() + "<h1>FAQ</h1>"
     + elencoDomande(FAQ)
     + "<h2>Contenuti e traduzioni</h2>"
-    + elencoDomande(FAQ_CONTENUTI);
+    + elencoDomande(FAQ_CONTENUTI)
+    + "<h2>Le nostre attività e la community</h2>"
+    + elencoDomande(FAQ_ATTIVITA)
+    + "<h2>Entra a far parte del team</h2>"
+    + elencoDomande(FAQ_TEAM);
 }
 
 // ---------- Cerca nel sito ----------
@@ -2154,7 +2218,7 @@ function elenco() {
   const voci = [
     ["Chi siamo", "#chi-siamo"],
     ["FAQ", "#faq"],
-    ...[...FAQ, ...FAQ_CONTENUTI].map(([d]) => [d, "#faq"]),
+    ...[...FAQ, ...FAQ_CONTENUTI, ...FAQ_ATTIVITA, ...FAQ_TEAM].map(([d]) => [d, "#faq"]),
     ["Contenuti BTS", "#bts"],
     ["Contenuti artisti K-pop", "#kpop"],
     ["Magazine", MAGAZINE],
@@ -2256,6 +2320,10 @@ function show() {
         ? back("bts", "contenuti BTS")
         : back("kpop", "contenuti K-pop");
 
+    const descrizioneArtista = DESCRIZIONI_KPOP[h]
+      ? `<p class="testo">${DESCRIZIONI_KPOP[h]}</p>`
+      : "";
+
     const riquadri = (VIDEO[h] || []).map((t, i) => riquadro(t, h, i));
 
     if (SOTTO[h]) riquadri.push(folder("Altro", "#" + SOTTO[h]));
@@ -2264,7 +2332,7 @@ function show() {
       ? `<div class="artisti">${grid(riquadri)}</div>`
       : "<p>I contenuti di questa cartella arriveranno presto.</p>";
 
-    out = indietro + `<h1>${madre ? "Altro" : nome}</h1>` + contenuti;
+    out = indietro + `<h1>${madre ? "Altro" : nome}</h1>` + descrizioneArtista + contenuti;
 
   } else {
     out = paginaIniziale();
